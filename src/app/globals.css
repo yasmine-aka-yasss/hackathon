@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #070506;
+  --color-ink-900: #0d080a;
+  --color-ink-850: #130b0e;
+  --color-ink-800: #1a0f13;
+  --color-ink-700: #2a161c;
+  --color-ink-600: #3d2028;
+  --color-crimson-950: #2b070b;
+  --color-crimson-900: #5a0d13;
+  --color-crimson-800: #8b121a;
+  --color-crimson-700: #b91c1c;
+  --color-crimson-600: #dc2626;
+  --color-crimson-500: #ef4444;
+  --color-crimson-300: #fca5a5;
+  --color-ash-400: #a8999c;
+  --color-ash-300: #c9babe;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-ink-950);
+  color: #f5eeee;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(185, 28, 28, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 100% 0%, rgba(139, 18, 26, 0.12), transparent 70%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border border-ink-700/80 bg-ink-900/85 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur;
+  }
+  .surface-muted {
+    @apply rounded-xl border border-ink-700/60 bg-ink-850/80;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-700 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-crimson-950/60 transition hover:bg-crimson-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-600 bg-ink-800/80 px-5 py-2.5 text-sm font-semibold text-ash-300 transition hover:border-crimson-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-crimson-800/80 bg-crimson-950/60 px-4 py-2 text-sm font-semibold text-crimson-300 transition hover:bg-crimson-900/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .field {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-950/80 px-4 py-2.5 text-sm text-white placeholder:text-ash-400/60 focus:border-crimson-600 focus:outline-none focus:ring-2 focus:ring-crimson-800/50;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ash-400;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-ink-600 bg-ink-800 px-2.5 py-1 text-xs font-medium text-ash-300;
+  }
+  .badge-crimson {
+    @apply inline-flex items-center gap-1 rounded-full border border-crimson-800/80 bg-crimson-950/70 px-2.5 py-1 text-xs font-medium text-crimson-300;
+  }
+  .badge-success {
+    @apply inline-flex items-center gap-1 rounded-full border border-emerald-800/80 bg-emerald-950/60 px-2.5 py-1 text-xs font-medium text-emerald-300;
+  }
+  .link-nav {
+    @apply text-sm font-medium text-ash-300 transition hover:text-white;
+  }
+  .page-title {
+    @apply text-3xl font-bold tracking-tight text-white sm:text-4xl;
+  }
+  .page-subtitle {
+    @apply mt-2 max-w-2xl text-sm leading-relaxed text-ash-400 sm:text-base;
+  }
+}
+
+::selection {
+  background: rgba(220, 38, 38, 0.45);
+  color: #fff;
+}
