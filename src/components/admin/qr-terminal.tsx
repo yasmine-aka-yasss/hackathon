@@ -194,7 +194,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                       {result.first_verified_at ? new Date(result.first_verified_at).toLocaleString() : "unknown"}).
                     </Alert>
                   )}
-                  <dl className="surface-muted grid gap-3 p-4 text-xs sm:grid-cols-2">
+                  <dl className="surface-muted grid gap-3 p-4 text-sm sm:grid-cols-2">
                     <div><dt className="label">Team ID</dt><dd className="mono text-white">{result.team.id}</dd></div>
                     <div><dt className="label">Team code</dt><dd className="mono text-crimson-300">{result.team.team_code}</dd></div>
                     <div><dt className="label">Status</dt><dd className="capitalize text-white">{result.team.status}</dd></div>

@@ -9,7 +9,7 @@ export default async function MemberDashboardPage() {
     redirect("/login");
   }
   if (ctx.profile.role === "admin") {
-    redirect("/admin/dashboard");
+    redirect("/admin");
   }
   redirect("/register");
 }

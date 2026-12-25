@@ -1,8 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { EVENT } from "@/lib/config";
 import { StatusLED, StatusBar } from "@/components/os/status-bar";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
+
   return (
     <footer className="border-t-2 border-ink-700 bg-ink-900">
       <StatusBar

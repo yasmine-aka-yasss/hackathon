@@ -4,6 +4,7 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const ADMIN_PREFIX = "/admin";
+const ADMIN_HOME = ADMIN_PREFIX;
 const ADMIN_LOGIN = `${ADMIN_PREFIX}/login`;
 const MEMBER_LOGIN = "/login";
 const MEMBER_DASHBOARD = "/member/dashboard";
@@ -38,7 +39,8 @@ export async function proxy(request: NextRequest) {
   const { url, anonKey, configured } = getSupabaseConfig();
   if (!configured) {
     // Supabase not configured: only protect admin routes.
-    if (pathname.startsWith(ADMIN_PREFIX) && pathname !== ADMIN_LOGIN) {
+    if (pathname === ADMIN_LOGIN) return NextResponse.next();
+    if (pathname.startsWith(ADMIN_PREFIX)) {
       const redirect = request.nextUrl.clone();
       redirect.pathname = ADMIN_LOGIN;
       redirect.searchParams.set("error", "setup");
@@ -74,21 +76,20 @@ export async function proxy(request: NextRequest) {
     if (pathname === ADMIN_LOGIN) {
       if (isAdmin) {
         const redirect = request.nextUrl.clone();
-        redirect.pathname = `${ADMIN_PREFIX}/dashboard`;
+        redirect.pathname = ADMIN_HOME;
+        redirect.search = "";
         return NextResponse.redirect(redirect);
       }
-      if (isAuthenticated) {
-        // A member trying to reach the admin login.
-        const redirect = request.nextUrl.clone();
-        redirect.pathname = MEMBER_LOGIN;
-        return NextResponse.redirect(redirect);
-      }
+      // Non-admin accounts may see the dedicated rejection notice on this
+      // auth screen, but never the admin console itself.
       return NextResponse.next();
     }
-    // All other admin routes require admin role.
+    // Every /admin/* route except the login screen requires the admin role.
     if (!isAdmin) {
       const redirect = request.nextUrl.clone();
-      redirect.pathname = isAuthenticated ? MEMBER_LOGIN : ADMIN_LOGIN;
+      redirect.pathname = ADMIN_LOGIN;
+      redirect.search = "";
+      redirect.searchParams.set("error", isAuthenticated ? "member_not_admin" : "admin_login_required");
       return NextResponse.redirect(redirect);
     }
     return NextResponse.next();
@@ -98,12 +99,14 @@ export async function proxy(request: NextRequest) {
   if (isMemberRoute(pathname) && !isPublicRoute(pathname)) {
     if (isAdmin) {
       const redirect = request.nextUrl.clone();
-      redirect.pathname = `${ADMIN_PREFIX}/dashboard`;
+      redirect.pathname = ADMIN_HOME;
+      redirect.search = "";
       return NextResponse.redirect(redirect);
     }
     if (!isAuthenticated) {
       const redirect = request.nextUrl.clone();
       redirect.pathname = MEMBER_LOGIN;
+      redirect.search = "";
       redirect.searchParams.set("next", pathname);
       return NextResponse.redirect(redirect);
     }
@@ -114,12 +117,14 @@ export async function proxy(request: NextRequest) {
   if (pathname === MEMBER_LOGIN) {
     if (isAdmin) {
       const redirect = request.nextUrl.clone();
-      redirect.pathname = `${ADMIN_PREFIX}/dashboard`;
+      redirect.pathname = ADMIN_HOME;
+      redirect.search = "";
       return NextResponse.redirect(redirect);
     }
     if (isAuthenticated) {
       const redirect = request.nextUrl.clone();
       redirect.pathname = MEMBER_DASHBOARD;
+      redirect.search = "";
       return NextResponse.redirect(redirect);
     }
     return NextResponse.next();

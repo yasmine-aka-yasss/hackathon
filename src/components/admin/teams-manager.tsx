@@ -56,11 +56,11 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
                 <tr key={team.id} className="align-top hover:bg-ink-850/60 transition-colors duration-200">
                   <td className="px-5 py-4">
                     <p className="font-bold text-white">{team.name}</p>
-                    <p className="mono text-xs text-crimson-300">{team.team_code}</p>
+                    <p className="mono text-sm text-crimson-300">{team.team_code}</p>
                   </td>
                   <td className="px-5 py-4">
                     <p className="text-white">{leaderName}</p>
-                    <p className="text-xs text-ash-400">{leaderEmail}</p>
+                    <p className="text-sm text-ash-400">{leaderEmail}</p>
                   </td>
                   <td className="px-5 py-4 text-white">
                     {members.length}/{EVENT.maxTeamSize}
@@ -151,7 +151,7 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
                       <div className="min-w-0">
                         <span className="font-bold text-white">{m.full_name}</span>
                         {m.is_leader && <span className="badge-crimson text-xs ml-2 !py-0.5"><Crown className="h-3 w-3" /> Leader</span>}
-                        <p className="truncate text-xs mono text-ash-400">{m.email}</p>
+                        <p className="truncate text-sm mono text-ash-400">{m.email}</p>
                       </div>
                       {!m.is_leader && (
                         <button

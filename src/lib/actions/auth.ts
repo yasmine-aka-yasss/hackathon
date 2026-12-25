@@ -10,6 +10,14 @@ import type { ActionState } from "./types";
 import { friendlyActionState } from "./types";
 
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (formData.get("adminOnly")) {
+    return {
+      ok: false,
+      error: "Use the administrator sign-in page.",
+      hint: "Open /admin/login to sign in with an administrator account.",
+    };
+  }
+
   const supabase = await getSupabaseServer();
   if (!supabase) return { ok: false, error: SUPABASE_NOT_CONFIGURED_MESSAGE };
 
@@ -29,14 +37,55 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   const { data, error } = await supabase.auth.signInWithPassword({ email: email.data, password });
   if (error) return friendlyActionState(error);
 
-  const rawNext = formData.get("next");
-
-  if (typeof rawNext === "string" && rawNext.startsWith("/") && !rawNext.startsWith("//")) {
-    redirect(rawNext);
+  const profile = await getProfile(data.user.id);
+  if (profile?.role === "admin") {
+    redirect("/admin");
   }
 
+  const rawNext = formData.get("next");
+  if (
+    typeof rawNext === "string" &&
+    rawNext.startsWith("/") &&
+    !rawNext.startsWith("//") &&
+    !rawNext.startsWith("/admin")
+  ) {
+    redirect(rawNext);
+  }
+  redirect("/member/dashboard");
+}
+
+/** Dedicated admin authentication: verifies the DB role before accepting the session. */
+export async function adminLoginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const supabase = await getSupabaseServer();
+  if (!supabase) return { ok: false, error: SUPABASE_NOT_CONFIGURED_MESSAGE };
+
+  const email = EMAIL_SCHEMA.safeParse(formData.get("email"));
+  const password = String(formData.get("password") ?? "");
+  if (!email.success) {
+    return { ok: false, error: "Enter a valid email address.", hint: "Use your administrator email address." };
+  }
+  if (!password) {
+    return { ok: false, error: "Enter your password." };
+  }
+
+  const { data, error } = await supabase.auth.signInWithPassword({ email: email.data, password });
+  if (error) {
+    return friendlyActionState(error);
+  }
+
+  // Role lives in profiles (DB), never in client metadata. Verify with the
+  // service-role client before trusting the newly created session.
   const profile = await getProfile(data.user.id);
-  redirect(profile?.role === "admin" ? "/admin/dashboard" : "/member/dashboard");
+  if (profile?.role !== "admin") {
+    await supabase.auth.signOut();
+    return {
+      ok: false,
+      error: "This account does not have administrator privileges.",
+      hint: "Participants should use the member sign-in page at /login.",
+    };
+  }
+
+  redirect("/admin");
 }
 
 export async function signupLeaderAction(
@@ -100,6 +149,12 @@ export async function logoutAction(): Promise<void> {
   const supabase = await getSupabaseServer();
   if (supabase) await supabase.auth.signOut();
   redirect("/");
+}
+
+export async function adminLogoutAction(): Promise<void> {
+  const supabase = await getSupabaseServer();
+  if (supabase) await supabase.auth.signOut();
+  redirect("/admin/login");
 }
 
 /** Only for bootstrapping the first admin via scripts/create-admin.ts (service role). */

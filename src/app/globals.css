@@ -658,3 +658,76 @@ button:not(.pixel),
   background: var(--color-ink-800);
   border-top: 2px solid var(--color-ink-700);
 }
+
+/* --- Admin console independent scrolling (desktop only; mobile keeps drawer + page scroll) --- */
+@media (min-width: 1024px) {
+  html:has(.admin-shell),
+  body:has(.admin-shell) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body:has(.admin-shell) > main {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* --- Admin console typography (scoped to /admin; public/member pages untouched) --- */
+.admin-console .titlebar {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+.admin-console .titlebar-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+.admin-console h1 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.admin-console h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.admin-console h3 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.admin-console .window {
+  min-width: 0;
+}
+.admin-console .terminal {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.admin-console .field {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.admin-console .label,
+.admin-console .label-sys,
+.admin-console .badge,
+.admin-console .badge-sys,
+.admin-console .statusbar {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+@media (min-width: 640px) {
+  .admin-console h1 {
+    font-size: 2.5rem;
+  }
+  .admin-console h2 {
+    font-size: 1.625rem;
+    line-height: 1.25;
+  }
+}
+@media (min-width: 1280px) {
+  .admin-console h1 {
+    font-size: 2.75rem;
+  }
+}

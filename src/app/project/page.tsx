@@ -36,7 +36,7 @@ export default async function ProjectPage() {
   const ctx = await getAuthContext();
 
   if (ctx?.profile.role === "admin") {
-    redirect("/admin/dashboard");
+    redirect("/admin");
   }
 
   if (!brief) {

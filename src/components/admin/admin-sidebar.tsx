@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LogOut, Menu, X } from "lucide-react";
 import { ADMIN_LINKS, EVENT } from "@/lib/config";
-import { logoutAction } from "@/lib/actions/auth";
+import { adminLogoutAction } from "@/lib/actions/auth";
+import { VirusLogo } from "@/components/brand/virus-logo";
 
 export function AdminSidebar({ adminName }: { adminName: string }) {
   const pathname = usePathname();
@@ -14,9 +15,9 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r-2 border-ash-200/70 bg-ink-900/95 transition-transform duration-300 ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-[100dvh] w-72 flex-col border-r-2 border-ash-200/70 bg-ink-900/95 transition-transform duration-300 ${
           open ? "translate-x-0" : "-translate-x-full"
-        } lg:static lg:translate-x-0`}
+        } lg:translate-x-0 lg:shrink-0`}
       >
         <div className="titlebar">
           <span className="titlebar-text">
@@ -31,6 +32,7 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
         </div>
 
         <div className="border-b-2 border-ink-700 px-5 py-4">
+          <VirusLogo className="h-9 w-auto block mx-auto mb-2" />
           <p className="font-mono text-xs font-bold tracking-[0.15em] text-crimson-400 uppercase">
             {EVENT.club} {EVENT.name}
           </p>
@@ -59,10 +61,10 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
         </nav>
 
         <div className="space-y-2 border-t-2 border-ink-700 p-4">
-          <Link href="/admin/dashboard" className="btn-secondary w-full !py-2 text-ui">
+          <Link href="/admin" className="btn-secondary w-full !py-2 text-ui">
             Dashboard
           </Link>
-          <form action={logoutAction}>
+          <form action={adminLogoutAction}>
             <button type="submit" className="btn-danger w-full !py-2 text-ui">
               <LogOut className="h-3.5 w-3.5" /> Sign out
             </button>

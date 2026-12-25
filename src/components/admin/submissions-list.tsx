@@ -88,7 +88,7 @@ export function SubmissionsList({
                         <Github className="h-3.5 w-3.5" /> Open repo
                       </a>
                     </td>
-                    <td className="px-5 py-4 text-xs text-ash-300">
+                    <td className="px-5 py-4 text-sm text-ash-300">
                       <p>{formatTunis(submission.updated_at)}</p>
                       <p className="mt-1 text-xs text-ash-400">First: {formatTunis(submission.submitted_at)}</p>
                     </td>

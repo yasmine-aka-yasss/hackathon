@@ -8,6 +8,7 @@ import { EVENT } from "@/lib/config";
 import { logoutAction } from "@/lib/actions/auth";
 import type { Role } from "@/lib/types";
 import { StatusLED } from "@/components/os/status-bar";
+import { VirusLogo } from "@/components/brand/virus-logo";
 
 const MEMBER_NAV_LINKS = [
   { href: "/", label: "HOME" },
@@ -23,6 +24,7 @@ interface SiteHeaderProps {
 export function SiteHeader({ user }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
   const isMember = Boolean(user && user.role !== "admin");
 
   const linkClass = (active: boolean) =>
@@ -35,10 +37,8 @@ export function SiteHeader({ user }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink-700 bg-ink-900/95 backdrop-blur">
       <div className="page-container flex flex-wrap items-center justify-between gap-2 py-2">
-        <Link href="/" className="flex items-center gap-2.5 no-select" onClick={() => setMenuOpen(false)}>
-          <span className="flex h-8 w-8 items-center justify-center border-2 border-ash-200/70 bg-crimson-800 font-pixel text-[12px] text-white shadow-[inset_1px_1px_0_rgba(201,186,190,0.4),inset_-1px_-1px_0_rgba(0,0,0,0.9)]">
-            CT
-          </span>
+        <Link href="/" className="flex items-center gap-3 no-select" onClick={() => setMenuOpen(false)}>
+          <VirusLogo className="h-8 w-auto shrink-0" priority />
           <span className="leading-tight">
             <span className="block font-display text-sm font-extrabold tracking-tight text-white">{EVENT.club}</span>
             <span className="block font-mono text-xs font-bold tracking-widest text-crimson-400">{EVENT.name}</span>

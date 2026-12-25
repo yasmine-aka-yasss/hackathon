@@ -16,7 +16,7 @@ export default async function RegisterCreateTeamPage() {
     redirect("/register/choice");
   }
   if (ctx.profile.role === "admin") {
-    redirect("/admin/dashboard");
+    redirect("/admin");
   }
   if (ctx.profile.team_id) {
     redirect("/register");

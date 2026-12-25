@@ -7,6 +7,7 @@ import { PixelLabel } from "@/components/os/pixel-label";
 import { TerminalBlock } from "@/components/os/terminal-block";
 import { getAuthContext } from "@/lib/data/auth";
 import { getSupabaseConfig, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/config";
+import { VirusLogo } from "@/components/brand/virus-logo";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,7 @@ export default async function LoginPage({
 }) {
   const ctx = await getAuthContext();
   if (ctx) {
-    if (ctx.profile.role === "admin") redirect("/admin/dashboard");
+    if (ctx.profile.role === "admin") redirect("/admin");
     redirect("/register");
   }
 
@@ -33,6 +34,7 @@ export default async function LoginPage({
         <div className="page-container relative py-12 lg:py-16">
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
             <div className="order-1">
+              <VirusLogo className="h-10 w-auto mb-2" priority />
               <PixelLabel>{"// member_access"}</PixelLabel>
               <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Member <span className="text-crimson-400">sign in</span>

@@ -14,7 +14,7 @@ export const metadata = { title: "Create your team" };
 export default async function RegisterCreatePage() {
   const ctx = await getAuthContext();
   if (ctx) {
-    if (ctx.profile.role === "admin") redirect("/admin/dashboard");
+    if (ctx.profile.role === "admin") redirect("/admin");
     if (ctx.profile.team_id) redirect("/register");
     redirect("/register/create/team");
   }

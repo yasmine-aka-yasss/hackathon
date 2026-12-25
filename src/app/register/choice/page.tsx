@@ -14,7 +14,7 @@ export const metadata = { title: "Registration" };
 export default async function RegisterChoicePage() {
   const ctx = await getAuthContext();
   if (ctx) {
-    if (ctx.profile.role === "admin") redirect("/admin/dashboard");
+    if (ctx.profile.role === "admin") redirect("/admin");
     redirect("/register");
   }
 

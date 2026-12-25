@@ -16,7 +16,7 @@ export default async function RegisterPage() {
     redirect("/register/choice");
   }
   if (ctx.profile.role === "admin") {
-    redirect("/admin/dashboard");
+    redirect("/admin");
   }
 
   const { settings, error: settingsError } = await getPublicSettings();

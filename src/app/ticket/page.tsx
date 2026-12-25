@@ -19,7 +19,7 @@ export default async function TicketPage() {
     return <ErrorState title="Sign in required" message="Sign in to view your team ticket." retryHref="/login" />;
   }
   if (ctx.profile.role === "admin") {
-    redirect("/admin/dashboard");
+    redirect("/admin");
   }
 
   const { team, members } = await getTeamContext(ctx.profile);
