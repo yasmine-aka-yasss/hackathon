@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { fontVariables } from "@/lib/fonts";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ScanOverlay } from "@/components/os/scan-overlay";
+import { CursorReticle } from "@/components/os/cursor-reticle";
 import { EVENT } from "@/lib/config";
 import { getAuthContext } from "@/lib/data/auth";
 
@@ -17,10 +20,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const user = ctx ? { fullName: ctx.profile.full_name, role: ctx.profile.role } : null;
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${fontVariables.display} ${fontVariables.body} ${fontVariables.mono} ${fontVariables.pixel}`}>
       <body className="flex min-h-screen flex-col">
+        <ScanOverlay />
+        <CursorReticle />
         <SiteHeader user={user} />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">{children}</main>
+        <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

@@ -115,7 +115,7 @@ export function SignupForm({
       <SubmitButton />
       <p className="text-center text-xs text-ash-400">
         Already have an account?{" "}
-        <a href="/login" className="font-semibold text-crimson-300 hover:text-crimson-400">Sign in</a>
+        <a href="/login" className="font-bold text-crimson-300 hover:text-crimson-400 transition-colors duration-200">Sign in</a>
         from the top bar.
       </p>
     </form>

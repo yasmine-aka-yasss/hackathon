@@ -1,6 +1,10 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/auth/login-form";
 import { Alert, ErrorState } from "@/components/state-cards";
+import { SysWindow } from "@/components/os/window";
+import { PixelLabel } from "@/components/os/pixel-label";
+import { TerminalBlock } from "@/components/os/terminal-block";
 import { getAuthContext } from "@/lib/data/auth";
 import { getSupabaseConfig, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/config";
 
@@ -16,41 +20,70 @@ export default async function LoginPage({
   const ctx = await getAuthContext();
   if (ctx) {
     if (ctx.profile.role === "admin") redirect("/admin/dashboard");
-    redirect("/member/dashboard");
+    redirect("/register");
   }
 
   const { error, next } = await searchParams;
   const configured = getSupabaseConfig().configured;
 
   return (
-    <div className="mx-auto max-w-md py-6">
-      <div className="mb-8 text-center">
-        <span className="badge-crimson">CyberTrace Hackathon</span>
-        <h1 className="page-title mt-4">Member sign in</h1>
-        <p className="page-subtitle mx-auto">
-          Team leaders and members sign in here to manage your team, ticket, project and submission.
-        </p>
-      </div>
-
-      {!configured ? (
-        <ErrorState title="Setup required" message={SUPABASE_NOT_CONFIGURED_MESSAGE} />
-      ) : (
-        <div className="surface p-6 sm:p-8">
-          {error === "setup" && (
-            <div className="mb-4">
-              <Alert>{SUPABASE_NOT_CONFIGURED_MESSAGE}</Alert>
+    <div className="relative">
+      <section className="relative overflow-hidden border-b-2 border-ink-700">
+        <div className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[360px] rounded-full bg-crimson-700/20 blur-[110px]" />
+        <div className="relative mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+            <div className="order-1">
+              <PixelLabel>{"// member_access"}</PixelLabel>
+              <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Member <span className="text-crimson-400">sign in</span>
+              </h1>
+              <p className="mt-4 max-w-lg font-mono text-[11px] leading-relaxed text-ash-400 sm:text-sm">
+                Team leaders and members sign in here to manage your team, ticket, project and submission. Session state
+                is verified server-side on every request.
+              </p>
+              <div className="mt-6 hidden font-mono text-[10px] text-ash-500 sm:block">
+                <p>$ whoami</p>
+                <p className="text-crimson-300">{"// your profile + role"}</p>
+              </div>
             </div>
-          )}
-          <LoginForm next={next} />
-          <p className="text-center text-xs text-ash-400">
-            New team leader?{" "}
-            <a href="/register" className="font-semibold text-crimson-300 hover:text-crimson-400">
-              Create your account &amp; team
-            </a>
-          </p>
-          <p className="text-center text-[11px] text-ash-400/80">
-            Team members: you cannot self-register — your leader adds you by email, then you can sign in here.
-          </p>
+            <div className="order-2">
+              <SysWindow title="auth.session" className="relative z-10 -rotate-[0.5deg]">
+                <div className="p-5 sm:p-6">
+                  {!configured ? (
+                    <ErrorState title="Setup required" message={SUPABASE_NOT_CONFIGURED_MESSAGE} />
+                  ) : (
+                    <>
+                      {error === "setup" && (
+                        <div className="mb-4">
+                          <Alert>{SUPABASE_NOT_CONFIGURED_MESSAGE}</Alert>
+                        </div>
+                      )}
+                      <LoginForm next={next} />
+                      <div className="mt-5 space-y-2 border-t-2 border-ink-700 pt-4 font-mono text-[11px]">
+                        <p className="text-ash-400">
+                          New team leader?{" "}
+                          <Link href="/register/choice" className="font-bold text-crimson-300 hover:text-crimson-400">
+                            Create your account &amp; team
+                          </Link>
+                        </p>
+                        <p className="text-[10px] text-ash-500">
+                          Team members: you cannot self-register — your leader adds you by email, then you sign in here.
+                        </p>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </SysWindow>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {!configured && (
+        <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-10">
+          <TerminalBlock title="setup_error" footer="exit: 1">
+            <span className="terminal-crimson">!</span> {SUPABASE_NOT_CONFIGURED_MESSAGE}
+          </TerminalBlock>
         </div>
       )}
     </div>

@@ -46,10 +46,10 @@ export function SubmissionForm({
               return (
                 <label
                   key={option.value}
-                  className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium transition ${
+                  className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium transition-all duration-200 ${
                     selected
-                      ? "border-crimson-600 bg-crimson-950/60 text-white"
-                      : "border-ink-700 bg-ink-950/60 text-ash-300 hover:border-ink-600"
+                      ? "border-crimson-600 bg-crimson-950/60 text-white shadow-[0_0_15px_rgba(220,38,38,0.2)]"
+                      : "border-ink-700 bg-ink-950/60 text-ash-300 hover:border-ink-600 hover:bg-ink-800/60"
                   }`}
                 >
                   <input
@@ -80,7 +80,7 @@ export function SubmissionForm({
             />
             {existing?.presentation_type === "powerpoint" && existing.presentation_file_name && (
               <p className="mt-2 text-xs text-ash-400">
-                Current file: <span className="text-white">{existing.presentation_file_name}</span> (upload a new file to replace it)
+                Current file: <span className="text-white mono">{existing.presentation_file_name}</span> (upload a new file to replace it)
               </p>
             )}
           </div>
@@ -103,7 +103,7 @@ export function SubmissionForm({
                 href={existing.presentation_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-xs text-crimson-300 hover:text-crimson-400"
+                className="mt-2 inline-flex items-center gap-1 text-xs text-crimson-300 hover:text-crimson-400 transition-colors duration-200"
               >
                 <ExternalLink className="h-3 w-3" /> Open current presentation
               </a>
@@ -127,7 +127,7 @@ export function SubmissionForm({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 border-t border-ink-700/70 pt-5">
+        <div className="flex flex-wrap items-center gap-4 border-t border-ink-700/60 pt-5">
           <SubmitButton editable={editable} />
           {!editable && <span className="text-xs text-ash-400">Editing is closed.</span>}
         </div>

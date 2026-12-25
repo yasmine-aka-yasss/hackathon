@@ -37,8 +37,8 @@ export function EventSettingsForm({
       {state.error && <Alert title="Couldn't save settings" hint={state.hint}>{state.error}</Alert>}
       {state.ok && state.message && <Alert tone="success">{state.message}</Alert>}
 
-      <div className="surface p-6">
-        <h2 className="text-lg font-semibold text-white">Visibility & timing</h2>
+      <div className="surface p-6 sm:p-8 slide-up">
+        <h2 className="text-lg font-bold text-white">Visibility & timing</h2>
         <p className="mt-1 text-xs text-ash-400">
           All times are entered and displayed in Africa/Tunis. The topic is never sent to the browser while hidden or
           before the reveal time.
@@ -47,7 +47,7 @@ export function EventSettingsForm({
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <label className="surface-muted flex cursor-pointer items-center justify-between gap-3 p-4">
             <div>
-              <span className="text-sm font-semibold text-white">Publish topic</span>
+              <span className="text-sm font-bold text-white">Publish topic</span>
               <p className="mt-0.5 text-xs text-ash-400">Must be on for the topic to appear after reveal_at.</p>
             </div>
             <input type="hidden" name="topicPublished" value={String(topicPublished)} />
@@ -61,7 +61,7 @@ export function EventSettingsForm({
 
           <label className="surface-muted flex cursor-pointer items-center justify-between gap-3 p-4">
             <div>
-              <span className="text-sm font-semibold text-white">Registration open</span>
+              <span className="text-sm font-bold text-white">Registration open</span>
               <p className="mt-0.5 text-xs text-ash-400">Allow leaders to create teams.</p>
             </div>
             <input type="hidden" name="registrationOpen" value={String(registrationOpen)} />
@@ -83,7 +83,7 @@ export function EventSettingsForm({
             { name: "eventEndAt", label: "Event end" },
           ].map((f) => (
             <div key={f.name}>
-              <label className="label" htmlFor={f.name}>{f.label}</label>
+              <label className="label">{f.label}</label>
               <input
                 id={f.name}
                 name={f.name}
@@ -97,8 +97,8 @@ export function EventSettingsForm({
         </div>
       </div>
 
-      <div className="surface p-6">
-        <h2 className="text-lg font-semibold text-white">Project brief (hidden until reveal)</h2>
+      <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
+        <h2 className="text-lg font-bold text-white">Project brief (hidden until reveal)</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="eventName">Event name</label>
@@ -129,10 +129,10 @@ export function EventSettingsForm({
         ))}
       </div>
 
-      <div className="surface p-6">
+      <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "200ms" }}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-white">Grading criteria</h2>
+            <h2 className="text-lg font-bold text-white">Grading criteria</h2>
             <p className="mt-1 text-xs text-ash-400">Weights are displayed on the project page after reveal.</p>
           </div>
           <button

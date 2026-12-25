@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertCircle, AlertTriangle, CheckCircle2, Info, Inbox, Loader2, RefreshCw } from "lucide-react";
+import { AlertCircle, AlertTriangle, CheckCircle2, Inbox, Loader2, RefreshCw } from "lucide-react";
 
 export function Alert({
   tone = "error",
@@ -13,18 +13,21 @@ export function Alert({
   children: React.ReactNode;
 }) {
   const styles = {
-    error: "border-crimson-800/80 bg-crimson-950/60 text-crimson-300",
-    success: "border-emerald-800/80 bg-emerald-950/50 text-emerald-300",
-    info: "border-ink-600 bg-ink-850 text-ash-300",
+    error: "border-crimson-500/60 bg-crimson-950/60 text-crimson-200",
+    success: "border-emerald-600/60 bg-emerald-950/60 text-emerald-200",
+    info: "border-ash-200/40 bg-ink-800 text-ash-200",
   }[tone];
-  const Icon = tone === "success" ? CheckCircle2 : tone === "info" ? Info : AlertCircle;
+  const Icon = tone === "success" ? CheckCircle2 : tone === "info" ? AlertCircle : AlertCircle;
   return (
-    <div role="alert" className={`flex gap-3 rounded-xl border px-4 py-3 text-sm ${styles}`}>
+    <div
+      role="alert"
+      className={`window-sunken flex gap-3 border-l-4 px-4 py-3 font-mono text-xs ${styles}`}
+    >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <div className="min-w-0 space-y-1">
-        {title && <p className="font-semibold">{title}</p>}
-        <div>{children}</div>
-        {hint && <p className="text-xs opacity-80">{hint}</p>}
+        {title && <p className="font-bold tracking-wide uppercase">{title}</p>}
+        <div className="text-ash-300">{children}</div>
+        {hint && <p className="text-[11px] text-ash-400">{hint}</p>}
       </div>
     </div>
   );
@@ -40,14 +43,14 @@ export function EmptyState({
   action?: { href: string; label: string };
 }) {
   return (
-    <div className="surface flex flex-col items-center justify-center px-6 py-14 text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-ink-600 bg-ink-800 text-crimson-400">
-        <Inbox className="h-6 w-6" />
+    <div className="window-sunken flex flex-col items-center justify-center px-6 py-16 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center border-2 border-ink-600 bg-ink-950 text-crimson-400">
+        <Inbox className="h-7 w-7" />
       </div>
-      <h3 className="text-lg font-semibold text-white">{title}</h3>
-      <p className="mt-2 max-w-md text-sm text-ash-400">{description}</p>
+      <h3 className="font-display text-lg font-extrabold text-white">{title}</h3>
+      <p className="mt-2 max-w-md font-mono text-xs leading-relaxed text-ash-400">{description}</p>
       {action && (
-        <Link href={action.href} className="btn-primary mt-6">
+        <Link href={action.href} className="btn-sys btn-sys-primary mt-6">
           {action.label}
         </Link>
       )}
@@ -65,26 +68,36 @@ export function ErrorState({
   retryHref?: string;
 }) {
   return (
-    <div className="surface border-crimson-900/70 px-6 py-10 text-center">
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-crimson-950 text-crimson-400">
-        <AlertTriangle className="h-6 w-6" />
+    <div className="window-sunken overflow-hidden border-2 border-crimson-500/60">
+      <div className="titlebar">
+        <span className="titlebar-text text-crimson-300">
+          <span aria-hidden="true">✕</span>
+          ERROR
+        </span>
       </div>
-      <h3 className="text-lg font-semibold text-white">{title}</h3>
-      <p className="mx-auto mt-2 max-w-xl text-sm text-ash-400">{message}</p>
-      {retryHref && (
-        <Link href={retryHref} className="btn-secondary mt-6">
-          <RefreshCw className="h-4 w-4" /> Try again
-        </Link>
-      )}
+      <div className="space-y-3 p-6 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center border-2 border-crimson-800 bg-crimson-950 text-crimson-400">
+          <AlertTriangle className="h-6 w-6" />
+        </div>
+        <h3 className="font-display text-lg font-extrabold text-white">{title}</h3>
+        <p className="mx-auto max-w-xl font-mono text-xs leading-relaxed text-ash-400">{message}</p>
+        {retryHref && (
+          <Link href={retryHref} className="btn-sys btn-sys-primary">
+            <RefreshCw className="h-4 w-4" /> TRY AGAIN
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
 
-export function LoadingState({ label = "Loading…" }: { label?: string }) {
+export function LoadingState({ label = "LOADING…" }: { label?: string }) {
   return (
-    <div className="surface flex items-center justify-center gap-3 px-6 py-12 text-sm text-ash-400">
-      <Loader2 className="h-5 w-5 animate-spin text-crimson-400" />
-      {label}
+    <div className="window-sunken flex items-center justify-center gap-3 px-6 py-12 font-mono text-xs text-ash-300">
+      <Loader2 className="h-4 w-4 animate-spin text-crimson-400" />
+      <span>
+        {label} <span className="blink text-crimson-400">▊</span>
+      </span>
     </div>
   );
 }
@@ -93,7 +106,7 @@ export function SkeletonCards({ count = 3 }: { count?: number }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="surface h-36 animate-pulse bg-ink-850/70" />
+        <div key={i} className="window-sunken h-44 animate-pulse bg-ink-850/70" />
       ))}
     </div>
   );

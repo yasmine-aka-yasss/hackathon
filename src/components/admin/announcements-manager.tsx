@@ -35,8 +35,8 @@ export function AnnouncementsManager({ items }: { items: Announcement[] }) {
       {state.ok && state.message && <Alert tone="success">{state.message}</Alert>}
       {feedback && <Alert tone="info">{feedback}</Alert>}
 
-      <div className="surface p-6">
-        <h2 className="text-lg font-semibold text-white">New announcement</h2>
+      <div className="surface p-6 sm:p-8 slide-up">
+        <h2 className="text-lg font-bold text-white">New announcement</h2>
         <form action={formAction} className="mt-5 space-y-4">
           <div>
             <label className="label">Title</label>
@@ -53,8 +53,8 @@ export function AnnouncementsManager({ items }: { items: Announcement[] }) {
         </form>
       </div>
 
-      <div className="surface p-6">
-        <h2 className="text-lg font-semibold text-white">Published announcements ({items.length})</h2>
+      <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
+        <h2 className="text-lg font-bold text-white">Published announcements ({items.length})</h2>
         {items.length === 0 ? (
           <div className="mt-4"><EmptyState title="No announcements" description="Publish your first update above." /></div>
         ) : (
@@ -63,11 +63,11 @@ export function AnnouncementsManager({ items }: { items: Announcement[] }) {
               <li key={a.id} className="flex flex-wrap items-start justify-between gap-4 py-4">
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-2">
-                    {a.pinned && <span className="badge-crimson">Pinned</span>}
-                    <h3 className="font-semibold text-white">{a.title}</h3>
+                    {a.pinned && <span className="badge-crimson text-[10px]">Pinned</span>}
+                    <h3 className="font-bold text-white">{a.title}</h3>
                   </div>
                   <p className="mt-1 whitespace-pre-wrap text-sm text-ash-300">{a.body}</p>
-                  <p className="mt-2 text-[11px] text-ash-400">{formatTunis(a.created_at)}</p>
+                  <p className="mt-2 text-[11px] font-semibold text-ash-400 uppercase tracking-[0.1em]">{formatTunis(a.created_at)}</p>
                 </div>
                 <button
                   type="button"

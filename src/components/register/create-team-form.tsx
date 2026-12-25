@@ -8,7 +8,7 @@ import { IDLE_STATE } from "@/lib/actions/types";
 import { EVENT } from "@/lib/config";
 import { Alert } from "@/components/state-cards";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+$/;
 
 function SubmitButton({ disabled }: { disabled: boolean }) {
   const { pending } = useFormStatus();
@@ -93,7 +93,7 @@ export function CreateTeamForm({ leaderEmail }: { leaderEmail: string }) {
       <div>
         <div className="flex items-center justify-between gap-3">
           <span className="label !mb-0">Team members ({EVENT.minTeamSize}–{EVENT.maxTeamSize} total, leader included)</span>
-          <span className="text-xs text-ash-400">You are the leader ({leaderEmail})</span>
+          <span className="text-xs mono text-ash-400">You are the leader ({leaderEmail})</span>
         </div>
         <p className="mt-2 text-xs text-ash-400">
           Invite {minInvites}–{maxInvites} teammates by email. Existing accounts are added immediately; new accounts

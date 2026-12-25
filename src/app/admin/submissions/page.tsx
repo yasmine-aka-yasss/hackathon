@@ -1,4 +1,6 @@
 import { SubmissionsList } from "@/components/admin/submissions-list";
+import { SysWindow } from "@/components/os/window";
+import { PixelLabel } from "@/components/os/pixel-label";
 import { getAllSubmissions } from "@/lib/data/submissions";
 import { getAllTeams } from "@/lib/data/teams";
 
@@ -11,15 +13,21 @@ export default async function AdminSubmissionsPage() {
   const missingTeams = teams.filter((t) => !submittedIds.has(t.team.id));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <span className="badge-crimson">Review</span>
-        <h1 className="page-title mt-4">Submissions</h1>
-        <p className="page-subtitle">
+        <PixelLabel>{"// admin_submissions"}</PixelLabel>
+        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Submissions
+        </h1>
+        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400">
           View presentation links, download PowerPoint files, and track which teams have not submitted.
         </p>
       </div>
-      <SubmissionsList rows={rows} missingTeams={missingTeams} />
+      <SysWindow title="submissions.review">
+        <div className="p-5 sm:p-8">
+          <SubmissionsList rows={rows} missingTeams={missingTeams} />
+        </div>
+      </SysWindow>
     </div>
   );
 }

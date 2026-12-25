@@ -37,9 +37,9 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
     <div className="space-y-4">
       {feedback && <Alert tone={feedback.tone}>{feedback.text}</Alert>}
 
-      <div className="surface overflow-x-auto">
+      <div className="surface overflow-x-auto slide-up">
         <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-ink-700/80 text-xs uppercase tracking-wider text-ash-400">
+          <thead className="border-b border-ink-700/60 text-[10px] font-bold tracking-[0.15em] text-ash-400 uppercase">
             <tr>
               <th className="px-5 py-3.5">Team</th>
               <th className="px-5 py-3.5">Leader</th>
@@ -53,10 +53,10 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
             {rows.map(({ team, members, leaderName, leaderEmail, hasSubmission }) => {
               const isOpen = expanded === team.id;
               return (
-                <tr key={team.id} className="align-top hover:bg-ink-850/60">
+                <tr key={team.id} className="align-top hover:bg-ink-850/60 transition-colors duration-200">
                   <td className="px-5 py-4">
-                    <p className="font-semibold text-white">{team.name}</p>
-                    <p className="font-mono text-xs text-crimson-300">{team.team_code}</p>
+                    <p className="font-bold text-white">{team.name}</p>
+                    <p className="mono text-[11px] text-crimson-300">{team.team_code}</p>
                   </td>
                   <td className="px-5 py-4">
                     <p className="text-white">{leaderName}</p>
@@ -108,11 +108,11 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
         if (!row) return null;
         const { team, members } = row;
         return (
-          <div className="surface p-6">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ink-700/70 pb-4">
+          <div className="surface p-6 sm:p-8 slide-up">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ink-700/60 pb-5">
               <div>
-                <h2 className="text-lg font-semibold text-white">{team.name}</h2>
-                <p className="mt-1 text-xs text-ash-400">ID: <span className="font-mono">{team.id}</span></p>
+                <h2 className="text-lg font-bold text-white">{team.name}</h2>
+                <p className="mt-1 text-xs text-ash-400">ID: <span className="mono text-ash-300">{team.id}</span></p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Link href={`/ticket/${team.qr_token}`} target="_blank" className="btn-secondary !py-1.5 text-xs">
@@ -137,21 +137,21 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
                   }}
                   className="btn-danger !py-1.5 text-xs"
                 >
-                  <Trash2 className="h-3.5 w-3.5" /> Delete team
+                  <Trash2 className="h-4 w-4" /> Delete team
                 </button>
               </div>
             </div>
 
             <div className="mt-5 grid gap-6 lg:grid-cols-2">
               <div>
-                <h3 className="text-sm font-semibold text-white">Members ({members.length}/{EVENT.maxTeamSize})</h3>
+                <h3 className="text-[11px] font-bold tracking-[0.15em] text-white uppercase">Members ({members.length}/{EVENT.maxTeamSize})</h3>
                 <ul className="mt-3 divide-y divide-ink-700/60">
                   {members.map((m) => (
                     <li key={m.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                       <div className="min-w-0">
-                        <span className="font-medium text-white">{m.full_name}</span>
-                        {m.is_leader && <span className="badge-crimson ml-2 !py-0.5"><Crown className="h-3 w-3" /> Leader</span>}
-                        <p className="truncate text-xs text-ash-400">{m.email}</p>
+                        <span className="font-bold text-white">{m.full_name}</span>
+                        {m.is_leader && <span className="badge-crimson text-[10px] ml-2 !py-0.5"><Crown className="h-3 w-3" /> Leader</span>}
+                        <p className="truncate text-xs mono text-ash-400">{m.email}</p>
                       </div>
                       {!m.is_leader && (
                         <button
@@ -175,7 +175,7 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
               </div>
 
               <div>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+                <h3 className="flex items-center gap-2 text-[11px] font-bold tracking-[0.15em] text-white uppercase">
                   <UserPlus className="h-4 w-4 text-crimson-400" /> Add / invite a member
                 </h3>
                 <p className="mt-1 text-xs text-ash-400">

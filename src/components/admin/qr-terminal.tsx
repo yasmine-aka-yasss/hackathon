@@ -80,7 +80,6 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
       streamRef.current = stream;
       setCameraOn(true);
-      // Wait for the video element to be rendered before attaching the stream.
       requestAnimationFrame(() => {
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
@@ -111,7 +110,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
         rafRef.current = requestAnimationFrame(scanFrame);
       });
     } catch {
-      setError("Camera access failed. Upload a QR image or paste the token instead.");
+      setError("Camera access failed. Upload a QR image or paste a token instead.");
     }
   };
 
@@ -121,8 +120,8 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
       {notice && <Alert tone="success">{notice}</Alert>}
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <div className="surface p-6">
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+        <div className="surface p-6 sm:p-8 slide-up">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-white">
             <QrCode className="h-5 w-5 text-crimson-400" /> Verify a ticket
           </h2>
           <p className="mt-1 text-xs text-ash-400">
@@ -173,7 +172,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                 id="token-input"
                 value={manual}
                 onChange={(e) => setManual(e.target.value)}
-                className="field flex-1 font-mono text-xs"
+                className="field flex-1 mono text-xs"
                 placeholder="Paste 64-character token or /ticket/... link"
               />
               <button type="submit" disabled={pending || !manual.trim()} className="btn-secondary !py-2 text-xs">
@@ -183,12 +182,12 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
           </form>
 
           {result && (
-            <div className="mt-6 border-t border-ink-700/70 pt-5">
+            <div className="mt-6 border-t border-ink-700/60 pt-5">
               {result.found && result.team ? (
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-emerald-300">
                     <CheckCircle2 className="h-5 w-5" />
-                    <span className="font-semibold">Valid ticket — {result.team.name}</span>
+                    <span className="font-bold">Valid ticket — {result.team.name}</span>
                   </div>
                   {result.already_verified && (
                     <Alert tone="info">
@@ -197,15 +196,15 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                     </Alert>
                   )}
                   <dl className="surface-muted grid gap-3 p-4 text-xs sm:grid-cols-2">
-                    <div><dt className="label">Team ID</dt><dd className="font-mono text-white">{result.team.id}</dd></div>
-                    <div><dt className="label">Team code</dt><dd className="font-mono text-crimson-300">{result.team.team_code}</dd></div>
+                    <div><dt className="label">Team ID</dt><dd className="mono text-white">{result.team.id}</dd></div>
+                    <div><dt className="label">Team code</dt><dd className="mono text-crimson-300">{result.team.team_code}</dd></div>
                     <div><dt className="label">Status</dt><dd className="capitalize text-white">{result.team.status}</dd></div>
                     <div><dt className="label">Members</dt><dd className="text-white">{result.team.member_count} / 5</dd></div>
                   </dl>
                   <ul className="text-sm text-ash-300">
                     {result.team.members.map((m) => (
                       <li key={m.id} className="py-1">
-                        {m.full_name} {m.is_leader && <span className="badge-crimson ml-1 !py-0.5">Leader</span>}
+                        {m.full_name} {m.is_leader && <span className="badge-crimson text-[10px] ml-1 !py-0">Leader</span>}
                       </li>
                     ))}
                   </ul>
@@ -217,8 +216,8 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
           )}
         </div>
 
-        <div className="surface p-6">
-          <h2 className="text-lg font-semibold text-white">Generated team QR codes</h2>
+        <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
+          <h2 className="text-lg font-bold text-white">Generated team QR codes</h2>
           <p className="mt-1 text-xs text-ash-400">
             Each team has a unique 64-character random token. Regenerating invalidates the old ticket immediately.
           </p>
@@ -227,12 +226,12 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
           ) : (
             <ul className="mt-5 max-h-[620px] space-y-3 overflow-y-auto pr-1">
               {cards.map((card) => (
-                <li key={card.id} className="surface-muted flex items-center gap-4 p-4">
+                <li key={card.id} className="surface-muted flex items-center gap-4 p-4 slide-up">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={card.qrDataUrl} alt={`QR for ${card.name}`} className="h-20 w-20 shrink-0 rounded-lg bg-white p-1" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-white">{card.name}</p>
-                    <p className="font-mono text-xs text-crimson-300">{card.teamCode}</p>
+                    <p className="truncate font-bold text-white">{card.name}</p>
+                    <p className="mono text-[11px] text-crimson-300">{card.teamCode}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <a href={`/ticket/${card.token}`} target="_blank" rel="noreferrer" className="text-xs text-crimson-300 hover:underline inline-flex items-center gap-1">
                         <ExternalLink className="h-3 w-3" /> Virtual ticket

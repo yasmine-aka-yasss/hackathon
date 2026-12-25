@@ -1,4 +1,6 @@
 import { QrTerminal, type QrCard } from "@/components/admin/qr-terminal";
+import { SysWindow } from "@/components/os/window";
+import { PixelLabel } from "@/components/os/pixel-label";
 import { getAllTeams } from "@/lib/data/teams";
 import { generateQrDataUrl, getTicketUrl } from "@/lib/qr";
 
@@ -19,15 +21,21 @@ export default async function AdminQrPage() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <span className="badge-crimson">Check-in</span>
-        <h1 className="page-title mt-4">QR generation & verification</h1>
-        <p className="page-subtitle">
+        <PixelLabel>{"// admin_qr"}</PixelLabel>
+        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          QR generation &amp; <span className="text-crimson-400">verification</span>
+        </h1>
+        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400">
           Scan team tickets to verify attendance, inspect already-scanned warnings, and regenerate unique QR codes.
         </p>
       </div>
-      <QrTerminal cards={cards} />
+      <SysWindow title="qr.verify">
+        <div className="p-5 sm:p-8">
+          <QrTerminal cards={cards} />
+        </div>
+      </SysWindow>
     </div>
   );
 }

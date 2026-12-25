@@ -1,4 +1,6 @@
 import { ScheduleManager } from "@/components/admin/schedule-manager";
+import { SysWindow } from "@/components/os/window";
+import { PixelLabel } from "@/components/os/pixel-label";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { toTunisInputValue } from "@/lib/time";
 import type { ScheduleItem } from "@/lib/types";
@@ -15,13 +17,21 @@ export default async function AdminSchedulePage() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <span className="badge-crimson">Timeline</span>
-        <h1 className="page-title mt-4">Schedule management</h1>
-        <p className="page-subtitle">Add, edit and remove activities, workshops, breaks and ceremonies.</p>
+        <PixelLabel>{"// admin_schedule"}</PixelLabel>
+        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Schedule <span className="text-crimson-400">management</span>
+        </h1>
+        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400">
+          Add, edit and remove activities, workshops, breaks and ceremonies.
+        </p>
       </div>
-      <ScheduleManager items={items} initialValues={initialValues} />
+      <SysWindow title="schedule.manage">
+        <div className="p-5 sm:p-8">
+          <ScheduleManager items={items} initialValues={initialValues} />
+        </div>
+      </SysWindow>
     </div>
   );
 }

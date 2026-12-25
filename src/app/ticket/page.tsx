@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { QrTicketCard } from "@/components/ticket/qr-ticket-card";
 import { EmptyState, ErrorState } from "@/components/state-cards";
+import { SysWindow } from "@/components/os/window";
+import { PixelLabel } from "@/components/os/pixel-label";
+import { TerminalBlock } from "@/components/os/terminal-block";
 import { getAuthContext } from "@/lib/data/auth";
 import { getTeamContext } from "@/lib/data/teams";
 import { buildTeamTicket } from "@/lib/data/ticket";
@@ -25,7 +28,7 @@ export default async function TicketPage() {
       <EmptyState
         title="No ticket yet"
         description="Create your team during registration and your QR ticket will be generated automatically."
-        action={{ href: "/register", label: "Create your team" }}
+        action={{ href: "/register/choice", label: "Create your team" }}
       />
     );
   }
@@ -33,24 +36,45 @@ export default async function TicketPage() {
   const ticket = await buildTeamTicket(team, members);
 
   return (
-    <div>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="badge-crimson">Auto-generated</span>
-          <h1 className="page-title mt-4">Your team QR ticket</h1>
-          <p className="page-subtitle">
-            Present this QR code at check-in. Scanning it opens the virtual ticket with your team details.
-          </p>
+    <div className="relative">
+      <section className="relative overflow-hidden border-b-2 border-ink-700">
+        <div className="pointer-events-none absolute -right-24 top-0 h-[340px] w-[340px] rounded-full bg-crimson-700/20 blur-[110px]" />
+        <div className="relative mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+          <PixelLabel>{"// team_ticket"}</PixelLabel>
+          <div className="mt-3 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                Your team <span className="text-crimson-400">QR ticket</span>
+              </h1>
+              <p className="mt-4 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400 sm:text-sm">
+                Present this QR code at check-in. Scanning it opens the virtual ticket with your team details. The token
+                is cryptographically random and cannot be guessed.
+              </p>
+            </div>
+            <Link href={ticket.ticket_url} className="btn-secondary !py-2 text-xs" target="_blank">
+              Open virtual ticket
+            </Link>
+          </div>
         </div>
-        <Link href={ticket.ticket_url} className="btn-secondary !py-2 text-xs" target="_blank">
-          Open virtual ticket
-        </Link>
+      </section>
+
+      <div className="mx-auto max-w-[1400px] space-y-6 px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+        <SysWindow title="ticket.qr">
+          <div className="p-5 sm:p-8">
+            <QrTicketCard ticket={ticket} />
+          </div>
+        </SysWindow>
+        <div className="grid gap-4 md:grid-cols-2">
+          <TerminalBlock title="ticket.notes" footer="revoke: admin">
+            <span className="terminal-crimson">?</span> Need to revoke a compromised QR code? Ask an admin to regenerate it in the admin dashboard.
+          </TerminalBlock>
+          {!process.env.NEXT_PUBLIC_SUPABASE_URL && (
+            <TerminalBlock title="supabase" footer="misconfigured">
+              <span className="terminal-crimson">!</span> {SUPABASE_NOT_CONFIGURED_MESSAGE}
+            </TerminalBlock>
+          )}
+        </div>
       </div>
-      <QrTicketCard ticket={ticket} />
-      <p className="mt-4 text-xs text-ash-400">
-        Need to revoke a compromised QR code? Ask an admin to regenerate it in the admin dashboard.
-      </p>
-      {!process.env.NEXT_PUBLIC_SUPABASE_URL && <p className="mt-2 text-xs text-crimson-400">{SUPABASE_NOT_CONFIGURED_MESSAGE}</p>}
     </div>
   );
 }

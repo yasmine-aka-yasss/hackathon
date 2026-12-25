@@ -1,5 +1,7 @@
 import { QrTicketCard } from "@/components/ticket/qr-ticket-card";
 import { ErrorState } from "@/components/state-cards";
+import { SysWindow } from "@/components/os/window";
+import { PixelLabel } from "@/components/os/pixel-label";
 import { getTicketByToken } from "@/lib/data/ticket";
 import { QR_TOKEN_SCHEMA } from "@/lib/rules";
 
@@ -27,15 +29,27 @@ export default async function VirtualTicketPage({
   }
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <div className="mb-8 text-center">
-        <span className="badge-crimson">CyberTrace Hackathon · Virtual Ticket</span>
-        <h1 className="page-title mt-4">Team check-in pass</h1>
-        <p className="page-subtitle mx-auto">
-          Verify the team details below with the event staff. This link contains a random, unguessable token.
-        </p>
+    <div className="relative">
+      <section className="relative overflow-hidden border-b-2 border-ink-700">
+        <div className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[340px] -translate-x-1/2 rounded-full bg-crimson-700/20 blur-[110px]" />
+        <div className="relative mx-auto max-w-[1400px] px-4 py-12 text-center sm:px-6 lg:px-10 lg:py-16">
+          <PixelLabel>{"// virtual_ticket"}</PixelLabel>
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Team <span className="text-crimson-400">check-in pass</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400 sm:text-sm">
+            Verify the team details below with the event staff. This link contains a random, unguessable token.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+        <SysWindow title="ticket.verify" className="mx-auto max-w-4xl">
+          <div className="p-5 sm:p-8">
+            <QrTicketCard ticket={ticket} />
+          </div>
+        </SysWindow>
       </div>
-      <QrTicketCard ticket={ticket} />
     </div>
   );
 }

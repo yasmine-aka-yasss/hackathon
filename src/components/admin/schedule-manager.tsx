@@ -57,8 +57,8 @@ export function ScheduleManager({
       {(createState.ok || updateState.ok) && <Alert tone="success">{createState.message || updateState.message}</Alert>}
       {feedback && <Alert tone="info">{feedback}</Alert>}
 
-      <div className="surface p-6">
-        <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+      <div className="surface p-6 sm:p-8 slide-up">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-white">
           <Plus className="h-4 w-4 text-crimson-400" /> Add schedule item
         </h2>
         <form action={createAction} className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -94,8 +94,8 @@ export function ScheduleManager({
         </form>
       </div>
 
-      <div className="surface p-6">
-        <h2 className="text-lg font-semibold text-white">Scheduled items ({items.length})</h2>
+      <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
+        <h2 className="text-lg font-bold text-white">Scheduled items ({items.length})</h2>
         {items.length === 0 ? (
           <div className="mt-4"><EmptyState title="Empty schedule" description="Add activities, workshops and breaks above." /></div>
         ) : (
@@ -104,7 +104,7 @@ export function ScheduleManager({
               const isEditing = editingId === item.id;
               const vals = initialValues[item.id];
               return (
-                <li key={item.id} className="py-4">
+                <li key={item.id} className="py-4 slide-up">
                   {isEditing ? (
                     <form action={updateAction} className="grid gap-3 sm:grid-cols-2">
                       <input type="hidden" name="id" value={item.id} />
@@ -125,8 +125,8 @@ export function ScheduleManager({
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="badge-crimson capitalize">{item.category}</span>
-                          <h3 className="font-semibold text-white">{item.title}</h3>
+                          <span className="badge-crimson text-[10px] capitalize">{item.category}</span>
+                          <h3 className="font-bold text-white">{item.title}</h3>
                         </div>
                         <p className="mt-1 text-xs text-ash-400">
                           {formatTunis(item.starts_at)} → {formatTunis(item.ends_at)}
