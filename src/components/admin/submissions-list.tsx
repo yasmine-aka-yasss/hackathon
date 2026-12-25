@@ -28,7 +28,7 @@ export function SubmissionsList({
             key={tab.value}
             type="button"
             onClick={() => setFilter(tab.value as typeof filter)}
-            className={filter === tab.value ? "btn-primary !py-1.5 text-xs" : "btn-secondary !py-1.5 text-xs"}
+            className={filter === tab.value ? "btn-primary !py-1.5 text-ui" : "btn-secondary !py-1.5 text-ui"}
           >
             {tab.label}
           </button>
@@ -41,7 +41,7 @@ export function SubmissionsList({
         ) : (
           <div className="surface overflow-x-auto slide-up">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-ink-700/60 text-[10px] font-bold tracking-[0.15em] text-ash-400 uppercase">
+              <thead className="border-b border-ink-700/60 text-xs font-bold tracking-[0.15em] text-ash-400 uppercase">
                 <tr>
                   <th className="px-5 py-3.5">Team</th>
                   <th className="px-5 py-3.5">Presentation</th>
@@ -54,7 +54,7 @@ export function SubmissionsList({
                   <tr key={submission.id} className="hover:bg-ink-850/60 transition-colors duration-200">
                     <td className="px-5 py-4">
                       <p className="font-bold text-white">{teamName}</p>
-                      <p className="mono text-[11px] text-crimson-300">{teamCode}</p>
+                      <p className="mono text-xs text-crimson-300">{teamCode}</p>
                       <p className="text-xs text-ash-400">Leader: {leaderName}</p>
                     </td>
                     <td className="px-5 py-4">
@@ -90,7 +90,7 @@ export function SubmissionsList({
                     </td>
                     <td className="px-5 py-4 text-xs text-ash-300">
                       <p>{formatTunis(submission.updated_at)}</p>
-                      <p className="mt-1 text-[11px] text-ash-400">First: {formatTunis(submission.submitted_at)}</p>
+                      <p className="mt-1 text-xs text-ash-400">First: {formatTunis(submission.submitted_at)}</p>
                     </td>
                   </tr>
                 ))}
@@ -112,11 +112,11 @@ export function SubmissionsList({
                   <div>
                     <span className="font-bold text-white">{team.name}</span>
                     <span className="badge ml-2">{team.team_code}</span>
-                    <p className="mt-1 text-xs text-ash-400">
+                    <p className="mt-1 text-sm text-ash-400">
                       {leaderName} ({leaderEmail}) · {members.length} members
                     </p>
                   </div>
-                  <span className="badge-crimson text-[10px]">Not submitted</span>
+                  <span className="badge-crimson text-xs">Not submitted</span>
                 </li>
               ))}
             </ul>

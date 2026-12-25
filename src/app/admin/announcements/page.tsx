@@ -22,7 +22,7 @@ export default async function AdminAnnouncementsPage() {
         <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           Announce<span className="text-crimson-400">ments</span>
         </h1>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400">
+        <p className="mt-2 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
           Publish event updates shown on the home page.
         </p>
       </div>

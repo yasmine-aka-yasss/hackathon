@@ -38,18 +38,18 @@ export default async function SchedulePage() {
     <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -right-24 top-0 h-[340px] w-[340px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container relative py-12 lg:py-16">
           <PixelLabel>{"// event_timeline"}</PixelLabel>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Schedule
           </h1>
-          <p className="mt-4 max-w-2xl font-mono text-xs leading-relaxed text-ash-400 sm:text-sm">
+          <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
             Activities, workshops, breaks and ceremonies — all times shown in Africa/Tunis.
           </p>
         </div>
       </section>
 
-      <div className="px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <div className="page-container py-10 lg:py-14">
         {error ? (
           <ErrorState title="Schedule unavailable" message={error} />
         ) : items.length === 0 ? (
@@ -78,7 +78,7 @@ export default async function SchedulePage() {
                           )}
                         </div>
                         <h3 className="mt-2 font-display text-lg font-extrabold text-white">{item.title}</h3>
-                        {item.description && <p className="mt-1.5 font-mono text-xs leading-relaxed text-ash-400">{item.description}</p>}
+                        {item.description && <p className="mt-1.5 font-mono text-sm leading-relaxed text-ash-400">{item.description}</p>}
                       </li>
                     ))}
                   </ol>

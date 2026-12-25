@@ -27,7 +27,7 @@ export default async function AdminProjectPage() {
         <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           Project &amp; <span className="text-crimson-400">event settings</span>
         </h1>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400">
+        <p className="mt-2 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
           Publish or hide the topic, set the reveal time and server-enforced deadline, and edit requirements and
           grading criteria.
         </p>

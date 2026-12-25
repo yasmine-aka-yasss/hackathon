@@ -30,7 +30,7 @@ export default async function AdminQrPage() {
         <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           QR generation &amp; <span className="text-crimson-400">verification</span>
         </h1>
-        <p className="mt-2 max-w-2xl font-mono text-xs leading-relaxed text-ash-400">
+        <p className="mt-2 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
           Scan team tickets to verify attendance, inspect already-scanned warnings, and regenerate unique QR codes.
         </p>
       </div>
@@ -83,7 +83,7 @@ export default async function AdminQrPage() {
                   <dd className="font-bold text-white">invalidate old</dd>
                 </div>
               </dl>
-              <div className="mt-4 flex items-start gap-2 border border-ink-700 bg-ink-950/60 p-3 font-mono text-xs text-ash-300">
+              <div className="mt-4 flex items-start gap-2 border border-ink-700 bg-ink-950/60 p-3 font-mono text-sm text-ash-300">
                 <Activity className="mt-0.5 h-4 w-4 shrink-0 text-crimson-400" />
                 <span>
                   Verification is server-side. Regenerating a token immediately invalidates the previous ticket link.
@@ -106,7 +106,7 @@ export default async function AdminQrPage() {
                     href={link.href}
                     className="group flex items-center justify-between gap-3 border-2 border-ink-700 bg-ink-950/60 px-3 py-2.5 transition-colors hover:border-crimson-600 hover:bg-ink-950"
                   >
-                    <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-ash-300 group-hover:text-white">
+                    <span className="flex min-w-0 items-center gap-2 font-mono text-ui text-ash-300 group-hover:text-white">
                       <Icon className="h-4 w-4 shrink-0 text-crimson-400" />
                       <span className="truncate">{link.label}</span>
                     </span>

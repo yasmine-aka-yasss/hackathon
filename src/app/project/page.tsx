@@ -15,9 +15,9 @@ function BulletList({ title, items }: { title: string; items: string[] }) {
     <div className="window p-5 sm:p-6">
       <h3 className="font-mono text-xs font-bold tracking-[0.2em] text-crimson-400 uppercase">{title}</h3>
       {items.length === 0 ? (
-        <p className="mt-3 font-mono text-xs text-ash-400">None specified.</p>
+        <p className="mt-3 font-mono text-sm text-ash-400">None specified.</p>
       ) : (
-        <ul className="mt-4 space-y-2.5 font-mono text-xs leading-relaxed text-ash-300">
+        <ul className="mt-4 space-y-2.5 font-mono text-sm leading-relaxed text-ash-300">
           {items.map((item, i) => (
             <li key={i} className="flex gap-3">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-crimson-600" />
@@ -48,12 +48,12 @@ export default async function ProjectPage() {
       <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
         <section className="relative overflow-hidden border-b-2 border-ink-700">
           <div className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-crimson-700/20 blur-[110px]" />
-          <div className="relative px-4 py-12 text-center sm:px-6 lg:px-10 lg:py-16">
+          <div className="page-container relative py-12 text-center lg:py-16">
             <PixelLabel>{"// locked_until_reveal"}</PixelLabel>
             <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               Topic is <span className="text-crimson-400">not yet revealed</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl font-mono text-xs leading-relaxed text-ash-400 sm:text-sm">
+            <p className="mx-auto mt-4 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
               The challenge topic, objectives, requirements and grading criteria will appear here automatically at the
               reveal time. For fairness, this content is never sent to your browser before the reveal.
             </p>
@@ -65,7 +65,7 @@ export default async function ProjectPage() {
             </p>
           </div>
         </section>
-        <div className="px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+        <div className="page-container py-10 lg:py-14">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="window p-5">
               <p className="label-sys">Reveal</p>
@@ -87,18 +87,18 @@ export default async function ProjectPage() {
     <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container relative py-12 lg:py-16">
           <PixelLabel>{"// topic_revealed"}</PixelLabel>
           <h1 className="mt-3 max-w-4xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             {brief.topic_title || "Challenge brief"}
           </h1>
-          <p className="mt-4 max-w-3xl font-mono text-xs leading-relaxed text-ash-400 sm:text-sm">
+          <p className="mt-4 max-w-3xl font-mono text-sm leading-relaxed text-ash-400">
             {brief.topic_overview || "Build your solution according to the brief below."}
           </p>
         </div>
       </section>
 
-      <div className="space-y-8 px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <div className="space-y-8 page-container py-10 lg:py-14">
         <SysWindow title="brief.deadline">
           <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
             <div>
@@ -120,12 +120,12 @@ export default async function ProjectPage() {
               Grading criteria
             </h3>
             {criteria.length === 0 ? (
-              <p className="mt-3 font-mono text-xs text-ash-400">No criteria published yet.</p>
+              <p className="mt-3 font-mono text-sm text-ash-400">No criteria published yet.</p>
             ) : (
               <ul className="mt-4 space-y-4">
                 {criteria.map((c, i) => (
                   <li key={i}>
-                    <div className="flex items-center justify-between gap-3 font-mono text-xs">
+                    <div className="flex items-center justify-between gap-3 font-mono text-sm">
                       <span className="font-bold text-white">{c.name}</span>
                       <span className="font-bold text-crimson-300">{c.weight}%</span>
                     </div>
@@ -135,7 +135,7 @@ export default async function ProjectPage() {
                         style={{ width: `${Math.min(100, Math.max(0, c.weight))}%` }}
                       />
                     </div>
-                    {c.description && <p className="mt-1.5 font-mono text-xs text-ash-400">{c.description}</p>}
+                    {c.description && <p className="mt-1.5 font-mono text-sm text-ash-400">{c.description}</p>}
                   </li>
                 ))}
               </ul>

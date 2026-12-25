@@ -17,16 +17,16 @@ export default function AboutPage() {
     <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[360px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container relative py-12 lg:py-16">
           <PixelLabel>{"// about_the_club"}</PixelLabel>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             {EVENT.club}
           </h1>
-          <p className="mt-4 max-w-3xl font-mono text-xs leading-relaxed text-ash-400 sm:text-sm">{CLUB.mission}</p>
+          <p className="mt-4 max-w-3xl font-mono text-sm leading-relaxed text-ash-400">{CLUB.mission}</p>
         </div>
       </section>
 
-      <div className="space-y-10 px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <div className="space-y-10 page-container py-10 lg:py-14">
         <SysWindow title="club.achievements">
           <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-12">
             {CLUB.achievements.map((text, i) => (
@@ -39,7 +39,7 @@ export default function AboutPage() {
                   <Award className="h-5 w-5" />
                 </div>
                 <p className="font-display text-lg font-extrabold text-white">{text.split(" ")[0]}</p>
-                <p className="mt-1 font-mono text-xs leading-relaxed text-ash-400">{text}</p>
+                <p className="mt-1 font-mono text-sm leading-relaxed text-ash-400">{text}</p>
                 <span className="sr-only">Achievement {i + 1}</span>
               </div>
             ))}
@@ -52,7 +52,7 @@ export default function AboutPage() {
               <h2 className="flex items-center gap-2.5 font-display text-xl font-extrabold text-white">
                 <Users className="h-5 w-5 text-crimson-400" /> What we do
               </h2>
-              <ul className="mt-5 space-y-3 font-mono text-xs leading-relaxed text-ash-300">
+              <ul className="mt-5 space-y-3 font-mono text-sm leading-relaxed text-ash-300">
                 {CLUB.activities.map((a) => (
                   <li key={a} className="flex gap-3">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-crimson-600" />
@@ -72,7 +72,7 @@ export default function AboutPage() {
                 {CLUB.pastEvents.map((e) => (
                   <li key={e.name} className="py-4">
                     <p className="font-display font-bold text-white">{e.name}</p>
-                    <p className="mt-1 font-mono text-xs text-ash-400">{e.detail}</p>
+                    <p className="mt-1 font-mono text-sm text-ash-400">{e.detail}</p>
                   </li>
                 ))}
               </ul>
@@ -102,7 +102,7 @@ export default function AboutPage() {
               >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photo.src} alt={photo.caption} className="aspect-[16/10] w-full object-cover" />
-                  <figcaption className="border-t-2 border-ink-700 px-4 py-3 font-mono text-xs font-semibold text-ash-300">
+                  <figcaption className="border-t-2 border-ink-700 px-4 py-3 font-mono text-sm font-semibold text-ash-300">
                     {photo.caption}
                   </figcaption>
                 </figure>
@@ -118,7 +118,7 @@ export default function AboutPage() {
               <h2 className="font-display text-xl font-extrabold text-white">Connect with {EVENT.club}</h2>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${CLUB.contactEmail}`} className="btn-primary !py-2 text-xs">
+              <a href={`mailto:${CLUB.contactEmail}`} className="btn-primary !py-2 text-ui">
                 <Mail className="h-3.5 w-3.5" /> {CLUB.contactEmail}
               </a>
               {CLUB.socials.map((s) => (
@@ -127,7 +127,7 @@ export default function AboutPage() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary !py-2 text-xs"
+                  className="btn-secondary !py-2 text-ui"
                 >
                   {s.label} <ExternalLink className="h-3 w-3" />
                 </a>

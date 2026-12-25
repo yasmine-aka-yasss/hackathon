@@ -43,7 +43,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         />
       </div>
       <AdminSidebar adminName={ctx.profile.full_name} />
-      <main className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+      <main className="page-container min-w-0 flex-1 py-8 lg:py-10">
         <PixelLabel>{"// admin_panel"}</PixelLabel>
         <div className="mt-4">{children}</div>
       </main>

@@ -30,14 +30,14 @@ export default async function LoginPage({
     <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[360px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container relative py-12 lg:py-16">
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
             <div className="order-1">
               <PixelLabel>{"// member_access"}</PixelLabel>
               <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Member <span className="text-crimson-400">sign in</span>
               </h1>
-              <p className="mt-4 max-w-lg font-mono text-xs leading-relaxed text-ash-400 sm:text-sm">
+              <p className="mt-4 max-w-lg font-mono text-sm leading-relaxed text-ash-400">
                 Team leaders and members sign in here to manage your team, ticket, project and submission. Session state
                 is verified server-side on every request.
               </p>
@@ -80,7 +80,7 @@ export default async function LoginPage({
       </section>
 
       {!configured && (
-        <div className="px-4 py-6 sm:px-6 lg:px-10">
+        <div className="page-container py-6">
           <TerminalBlock title="setup_error" footer="exit: 1">
             <span className="terminal-crimson">!</span> {SUPABASE_NOT_CONFIGURED_MESSAGE}
           </TerminalBlock>

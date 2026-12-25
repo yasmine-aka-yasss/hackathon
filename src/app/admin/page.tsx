@@ -49,7 +49,7 @@ export default async function AdminOverviewPage() {
         <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           Admin <span className="text-crimson-400">dashboard</span>
         </h1>
-        <p className="mt-2 max-w-2xl font-mono text-xs leading-relaxed text-ash-400">
+        <p className="mt-2 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
           Manage teams, verify tickets, review submissions and control the event timeline.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default async function AdminOverviewPage() {
                 <Icon className="h-5 w-5" />
               </span>
               <span className="min-w-0">
-                <span className="block font-mono text-[10px] font-bold tracking-widest text-ash-400 uppercase">
+                <span className="block font-mono text-xs font-bold tracking-widest text-ash-400 uppercase">
                   {m.label}
                 </span>
                 <span className="mt-1 block font-display text-2xl font-extrabold text-white sm:text-3xl">{m.value}</span>
@@ -86,7 +86,7 @@ export default async function AdminOverviewPage() {
           <SysWindow title="admin.timeline">
             <div className="p-5 sm:p-6">
               <h2 className="font-display text-lg font-extrabold text-white">Event timeline</h2>
-              <dl className="mt-4 space-y-3 font-mono text-xs">
+              <dl className="mt-4 space-y-3 font-mono text-sm">
                 {[
                   { label: "Topic reveal", value: formatTunis(settings.reveal_at) },
                   { label: "Submission deadline", value: formatTunis(settings.deadline_at) },
@@ -103,7 +103,7 @@ export default async function AdminOverviewPage() {
                   </div>
                 ))}
               </dl>
-              <Link href="/admin/project" className="btn-secondary mt-4 !py-2 text-xs">
+              <Link href="/admin/project" className="btn-secondary mt-4 !py-2 text-ui">
                 Edit settings
               </Link>
             </div>
@@ -116,11 +116,11 @@ export default async function AdminOverviewPage() {
                 <span className="badge-sys badge-sys-crimson">{missing.length}</span>
               </div>
               {missing.length === 0 ? (
-                <p className="mt-4 font-mono text-xs text-ash-400">All registered teams have submitted.</p>
+                <p className="mt-4 font-mono text-sm text-ash-400">All registered teams have submitted.</p>
               ) : (
                 <ul className="mt-4 max-h-72 divide-y divide-ink-700/60 overflow-y-auto">
                   {missing.map(({ team, leaderName }) => (
-                    <li key={team.id} className="flex items-center justify-between gap-3 py-2.5 font-mono text-xs">
+                    <li key={team.id} className="flex items-center justify-between gap-3 py-2.5 font-mono text-sm">
                       <div className="min-w-0">
                         <span className="font-bold text-white">{team.name}</span>
                         <span className="ml-2 text-crimson-300">{team.team_code}</span>
@@ -133,7 +133,7 @@ export default async function AdminOverviewPage() {
                   ))}
                 </ul>
               )}
-              <Link href="/admin/submissions" className="btn-secondary mt-4 !py-2 text-xs">
+              <Link href="/admin/submissions" className="btn-secondary mt-4 !py-2 text-ui">
                 View all submissions
               </Link>
             </div>
@@ -175,7 +175,7 @@ export default async function AdminOverviewPage() {
                     href={link.href}
                     className="group flex items-center justify-between gap-3 border-2 border-ink-700 bg-ink-950/60 px-3 py-2.5 transition-colors hover:border-crimson-600 hover:bg-ink-950"
                   >
-                    <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-ash-300 group-hover:text-white">
+                    <span className="flex min-w-0 items-center gap-2 font-mono text-ui text-ash-300 group-hover:text-white">
                       <Icon className="h-4 w-4 shrink-0 text-crimson-400" />
                       <span className="truncate">{link.label}</span>
                     </span>

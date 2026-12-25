@@ -11,9 +11,11 @@ export function StatusBar({
 }) {
   return (
     <div className="statusbar no-select">
-      <div className="flex items-center gap-3">{left}</div>
-      {center && <div className="hidden sm:block">{center}</div>}
-      <div className="flex items-center gap-3">{right}</div>
+      <div className="page-container flex flex-wrap items-center justify-between gap-2 py-1">
+        <div className="flex items-center gap-3">{left}</div>
+        {center && <div className="hidden sm:block">{center}</div>}
+        <div className="flex items-center gap-3">{right}</div>
+      </div>
     </div>
   );
 }

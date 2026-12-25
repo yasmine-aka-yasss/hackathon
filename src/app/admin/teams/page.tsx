@@ -15,7 +15,7 @@ export default async function AdminTeamsPage() {
         <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           Teams &amp; <span className="text-crimson-400">members</span>
         </h1>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400">
+        <p className="mt-2 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
           Inspect rosters, add or remove members, update verification status and regenerate QR codes.
         </p>
       </div>

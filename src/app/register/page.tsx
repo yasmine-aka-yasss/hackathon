@@ -34,18 +34,18 @@ export default async function RegisterPage() {
     <div className="relative">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -left-24 top-0 h-[340px] w-[340px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container relative py-12 lg:py-16">
           <PixelLabel>{"// my_team"}</PixelLabel>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Registration <span className="text-crimson-400">&amp; team</span>
           </h1>
-          <p className="mt-4 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400 sm:text-sm">
+          <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
             Manage your roster and find your ticket and submission links.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1400px] space-y-8 px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <div className="space-y-8 page-container py-10 lg:py-14">
         <SysWindow title="team.management">
           <div className="p-5 sm:p-8">
             <TeamManagement

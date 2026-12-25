@@ -27,7 +27,7 @@ export function Alert({
       <div className="min-w-0 space-y-1">
         {title && <p className="font-bold tracking-wide uppercase">{title}</p>}
         <div className="text-ash-300">{children}</div>
-        {hint && <p className="text-xs text-ash-400">{hint}</p>}
+        {hint && <p className="text-sm text-ash-400">{hint}</p>}
       </div>
     </div>
   );

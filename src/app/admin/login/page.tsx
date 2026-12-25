@@ -30,18 +30,18 @@ export default async function AdminLoginPage({
     <div className="relative">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container relative py-12 lg:py-16">
           <PixelLabel>{"// admin_access"}</PixelLabel>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Administrator <span className="text-crimson-400">sign in</span>
           </h1>
-          <p className="mt-4 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400 sm:text-sm">
+          <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
             This page is for event administrators only. Session and role are verified server-side on every admin request.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <div className="page-container py-10 lg:py-14">
         <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
           <SysWindow title="admin.auth" className="order-1">
             <div className="p-5 sm:p-8">
@@ -69,7 +69,7 @@ export default async function AdminLoginPage({
                     </div>
                   )}
                   <LoginForm next={next} adminOnly />
-                  <div className="mt-5 border-t-2 border-ink-700 pt-4 font-mono text-[11px] text-ash-400">
+                  <div className="mt-5 border-t-2 border-ink-700 pt-4 font-mono text-sm text-ash-400">
                     Signed in as a member?{" "}
                     <Link href="/login" className="font-bold text-crimson-300 hover:text-crimson-400">
                       Member sign in

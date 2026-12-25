@@ -16,7 +16,7 @@ import { Alert, EmptyState } from "@/components/state-cards";
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" className="btn-primary !py-2 text-xs" disabled={pending}>
+    <button type="submit" className="btn-primary !py-2 text-ui" disabled={pending}>
       {pending ? "Saving…" : label}
     </button>
   );
@@ -118,27 +118,27 @@ export function ScheduleManager({
                       <input name="description" defaultValue={item.description} className="field" />
                       <div className="flex gap-2 sm:col-span-2">
                         <SubmitButton label="Save changes" />
-                        <button type="button" onClick={() => setEditingId(null)} className="btn-secondary !py-2 text-xs">Cancel</button>
+                        <button type="button" onClick={() => setEditingId(null)} className="btn-secondary !py-2 text-ui">Cancel</button>
                       </div>
                     </form>
                   ) : (
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="badge-crimson text-[10px] capitalize">{item.category}</span>
+                          <span className="badge-crimson text-xs capitalize">{item.category}</span>
                           <h3 className="font-bold text-white">{item.title}</h3>
                         </div>
-                        <p className="mt-1 text-xs text-ash-400">
+                        <p className="mt-1 text-sm text-ash-400">
                           {formatTunis(item.starts_at)} → {formatTunis(item.ends_at)}
                           {item.location && ` · ${item.location}`}
                         </p>
                         {item.description && <p className="mt-1 text-sm text-ash-400">{item.description}</p>}
                       </div>
                       <div className="flex gap-2">
-                        <button type="button" onClick={() => setEditingId(item.id)} className="btn-secondary !px-3 !py-1.5 text-xs">
+                        <button type="button" onClick={() => setEditingId(item.id)} className="btn-secondary !px-3 !py-1.5 text-ui">
                           <Pencil className="h-3.5 w-3.5" /> Edit
                         </button>
-                        <button type="button" disabled={pending} onClick={() => handleDelete(item.id)} className="btn-danger !px-3 !py-1.5 text-xs">
+                        <button type="button" disabled={pending} onClick={() => handleDelete(item.id)} className="btn-danger !px-3 !py-1.5 text-ui">
                           <Trash2 className="h-3.5 w-3.5" /> Delete
                         </button>
                       </div>

@@ -26,7 +26,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
   const isMember = Boolean(user && user.role !== "admin");
 
   const linkClass = (active: boolean) =>
-    `no-select border-2 px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider transition-colors ${
+    `no-select border-2 px-2.5 py-1.5 font-mono text-ui font-bold tracking-wide transition-colors ${
       active
         ? "border-crimson-500 bg-crimson-950 text-crimson-200"
         : "border-ink-600 bg-ink-800 text-ash-300 hover:bg-ink-700 hover:text-white"
@@ -34,14 +34,14 @@ export function SiteHeader({ user }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink-700 bg-ink-900/95 backdrop-blur">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5">
+      <div className="page-container flex flex-wrap items-center justify-between gap-2 py-2">
         <Link href="/" className="flex items-center gap-2.5 no-select" onClick={() => setMenuOpen(false)}>
-          <span className="flex h-8 w-8 items-center justify-center border-2 border-ash-200/70 bg-crimson-800 font-pixel text-[11px] text-white shadow-[inset_1px_1px_0_rgba(201,186,190,0.4),inset_-1px_-1px_0_rgba(0,0,0,0.9)]">
+          <span className="flex h-8 w-8 items-center justify-center border-2 border-ash-200/70 bg-crimson-800 font-pixel text-[12px] text-white shadow-[inset_1px_1px_0_rgba(201,186,190,0.4),inset_-1px_-1px_0_rgba(0,0,0,0.9)]">
             CT
           </span>
           <span className="leading-tight">
             <span className="block font-display text-sm font-extrabold tracking-tight text-white">{EVENT.club}</span>
-            <span className="block font-mono text-[10px] font-bold tracking-widest text-crimson-400">{EVENT.name}</span>
+            <span className="block font-mono text-xs font-bold tracking-widest text-crimson-400">{EVENT.name}</span>
           </span>
         </Link>
 
@@ -67,17 +67,17 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           <StatusLED on label="ONLINE" />
           {user ? (
             <>
-              <span className="max-w-[160px] truncate font-mono text-[11px] text-ash-300">{user.fullName}</span>
+              <span className="max-w-[160px] truncate font-mono text-xs text-ash-300">{user.fullName}</span>
               <form action={logoutAction}>
-                <button type="submit" className="btn-sys btn-sys-ghost !px-2.5 !py-1.5 text-[11px]">
+                <button type="submit" className="btn-sys btn-sys-ghost !px-2.5 !py-1.5 text-ui">
                   <LogOut className="h-3.5 w-3.5" /> LOGOUT
                 </button>
               </form>
             </>
           ) : (
             <>
-              <Link href="/login" className="btn-sys btn-sys-primary !px-3 !py-1.5 text-[11px]">SIGN IN</Link>
-              <Link href="/register/choice" className="btn-sys !px-3 !py-1.5 text-[11px]">REGISTER</Link>
+              <Link href="/login" className="btn-sys btn-sys-primary !px-3 !py-1.5 text-ui">SIGN IN</Link>
+              <Link href="/register/choice" className="btn-sys !px-3 !py-1.5 text-ui">REGISTER</Link>
             </>
           )}
         </div>
@@ -94,7 +94,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
       </div>
 
       {menuOpen && (
-        <nav className="flex flex-col gap-1.5 border-t-2 border-ink-700 bg-ink-950/95 px-3 py-3 lg:hidden" aria-label="Mobile navigation">
+        <nav className="page-container flex flex-col gap-1.5 border-t-2 border-ink-700 bg-ink-950/95 py-3 lg:hidden" aria-label="Mobile navigation">
           {(isMember ? MEMBER_NAV_LINKS : [
             { href: "/", label: "HOME" },
             { href: "/schedule", label: "SCHEDULE" },
@@ -115,16 +115,16 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           <div className="mt-2 flex flex-col gap-1.5 border-t border-ink-700 pt-3">
             {user ? (
               <form action={logoutAction}>
-                <button type="submit" className="btn-sys btn-sys-ghost w-full !py-2 text-[11px]">
+                <button type="submit" className="btn-sys btn-sys-ghost w-full !py-2 text-ui">
                   <LogOut className="h-3.5 w-3.5" /> LOGOUT ({user.fullName})
                 </button>
               </form>
             ) : (
               <>
-                <Link href="/login" className="btn-sys btn-sys-primary w-full !py-2 text-[11px]" onClick={() => setMenuOpen(false)}>
+                <Link href="/login" className="btn-sys btn-sys-primary w-full !py-2 text-ui" onClick={() => setMenuOpen(false)}>
                   SIGN IN
                 </Link>
-                <Link href="/register/choice" className="btn-sys w-full !py-2 text-[11px]" onClick={() => setMenuOpen(false)}>
+                <Link href="/register/choice" className="btn-sys w-full !py-2 text-ui" onClick={() => setMenuOpen(false)}>
                   REGISTER
                 </Link>
               </>

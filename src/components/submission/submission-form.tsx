@@ -76,10 +76,10 @@ export function SubmissionForm({
               name="presentationFile"
               type="file"
               accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
-              className="field file:mr-4 file:rounded-lg file:border-0 file:bg-crimson-900 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white"
+              className="field file:mr-4 file:rounded-lg file:border-0 file:bg-crimson-900 file:px-3 file:py-1 file:text-sm file:font-semibold file:text-white"
             />
             {existing?.presentation_type === "powerpoint" && existing.presentation_file_name && (
-              <p className="mt-2 text-xs text-ash-400">
+              <p className="mt-2 text-sm text-ash-400">
                 Current file: <span className="text-white mono">{existing.presentation_file_name}</span> (upload a new file to replace it)
               </p>
             )}
@@ -103,7 +103,7 @@ export function SubmissionForm({
                 href={existing.presentation_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-xs text-crimson-300 hover:text-crimson-400 transition-colors duration-200"
+                className="mt-2 inline-flex items-center gap-1 text-sm text-crimson-300 hover:text-crimson-400 transition-colors duration-200"
               >
                 <ExternalLink className="h-3 w-3" /> Open current presentation
               </a>
@@ -129,7 +129,7 @@ export function SubmissionForm({
 
         <div className="flex flex-wrap items-center gap-4 border-t border-ink-700/60 pt-5">
           <SubmitButton editable={editable} />
-          {!editable && <span className="text-xs text-ash-400">Editing is closed.</span>}
+          {!editable && <span className="text-sm text-ash-400">Editing is closed.</span>}
         </div>
       </fieldset>
     </form>

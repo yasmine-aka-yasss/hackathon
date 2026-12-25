@@ -71,7 +71,7 @@ export function SignupForm({
           className="field"
           placeholder="Amina Ben Ali"
         />
-        {errors.fullName && <p id="signup-name-error" className="mt-1.5 text-xs text-crimson-300">{errors.fullName}</p>}
+        {errors.fullName && <p id="signup-name-error" className="mt-1.5 text-sm text-crimson-300">{errors.fullName}</p>}
       </div>
       <div>
         <label className="label" htmlFor="signup-email">Email</label>
@@ -88,9 +88,9 @@ export function SignupForm({
           placeholder="amina@example.com"
         />
         {errors.email ? (
-          <p id="signup-email-error" className="mt-1.5 text-xs text-crimson-300">{errors.email}</p>
+          <p id="signup-email-error" className="mt-1.5 text-sm text-crimson-300">{errors.email}</p>
         ) : (
-          <p id="signup-email-help" className="mt-1.5 text-xs text-ash-400">
+          <p id="signup-email-help" className="mt-1.5 text-sm text-ash-400">
             You&apos;ll confirm this address before your first sign-in.
           </p>
         )}
@@ -110,10 +110,10 @@ export function SignupForm({
           className="field"
           placeholder="••••••••"
         />
-        {errors.password && <p id="signup-password-error" className="mt-1.5 text-xs text-crimson-300">{errors.password}</p>}
+        {errors.password && <p id="signup-password-error" className="mt-1.5 text-sm text-crimson-300">{errors.password}</p>}
       </div>
       <SubmitButton />
-      <p className="text-center text-xs text-ash-400">
+      <p className="text-center text-sm text-ash-400">
         Already have an account?{" "}
         <a href="/login" className="font-bold text-crimson-300 hover:text-crimson-400 transition-colors duration-200">Sign in</a>
         from the top bar.

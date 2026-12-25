@@ -39,26 +39,26 @@ export default async function TicketPage() {
     <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -right-24 top-0 h-[340px] w-[340px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container relative py-12 lg:py-16">
           <PixelLabel>{"// team_ticket"}</PixelLabel>
           <div className="mt-3 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                 Your team <span className="text-crimson-400">QR ticket</span>
               </h1>
-              <p className="mt-4 max-w-2xl font-mono text-xs leading-relaxed text-ash-400 sm:text-sm">
+              <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
                 Present this QR code at check-in. Scanning it opens the virtual ticket with your team details. The token
                 is cryptographically random and cannot be guessed.
               </p>
             </div>
-            <Link href={ticket.ticket_url} className="btn-secondary !py-2 text-xs" target="_blank">
+            <Link href={ticket.ticket_url} className="btn-secondary !py-2 text-ui" target="_blank">
               Open virtual ticket
             </Link>
           </div>
         </div>
       </section>
 
-      <div className="space-y-6 px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <div className="space-y-6 page-container py-10 lg:py-14">
         <SysWindow title="ticket.qr">
           <div className="p-5 sm:p-8">
             <QrTicketCard ticket={ticket} />

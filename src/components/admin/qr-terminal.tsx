@@ -123,21 +123,21 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
           <h2 className="flex items-center gap-2 text-lg font-bold text-white">
             <QrCode className="h-5 w-5 text-crimson-400" /> Verify a ticket
           </h2>
-          <p className="mt-1 text-xs text-ash-400">
+          <p className="mt-1 text-sm text-ash-400">
             Scan with the camera, upload a screenshot of the QR code, or paste a token / ticket URL.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2">
             {cameraOn ? (
-              <button type="button" onClick={stopCamera} className="btn-danger !py-2 text-xs">
+              <button type="button" onClick={stopCamera} className="btn-danger !py-2 text-ui">
                 <Square className="h-3.5 w-3.5" /> Stop camera
               </button>
             ) : (
-              <button type="button" onClick={startCamera} className="btn-primary !py-2 text-xs">
+              <button type="button" onClick={startCamera} className="btn-primary !py-2 text-ui">
                 <Camera className="h-3.5 w-3.5" /> Start camera
               </button>
             )}
-            <label className="btn-secondary cursor-pointer !py-2 text-xs">
+            <label className="btn-secondary cursor-pointer !py-2 text-ui">
               <Upload className="h-3.5 w-3.5" /> Upload QR image
               <input
                 type="file"
@@ -174,7 +174,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                 className="field flex-1 mono text-xs"
                 placeholder="Paste 64-character token or /ticket/... link"
               />
-              <button type="submit" disabled={pending || !manual.trim()} className="btn-secondary !py-2 text-xs">
+              <button type="submit" disabled={pending || !manual.trim()} className="btn-secondary !py-2 text-ui">
                 <Search className="h-3.5 w-3.5" /> Verify
               </button>
             </div>
@@ -203,7 +203,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                   <ul className="text-sm text-ash-300">
                     {result.team.members.map((m) => (
                       <li key={m.id} className="py-1">
-                        {m.full_name} {m.is_leader && <span className="badge-crimson text-[10px] ml-1 !py-0">Leader</span>}
+                        {m.full_name} {m.is_leader && <span className="badge-crimson text-xs ml-1 !py-0">Leader</span>}
                       </li>
                     ))}
                   </ul>
@@ -218,7 +218,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
 
       <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
           <h2 className="text-lg font-bold text-white">Generated team QR codes</h2>
-          <p className="mt-1 text-xs text-ash-400">
+          <p className="mt-1 text-sm text-ash-400">
             Each team has a unique 64-character random token. Regenerating invalidates the old ticket immediately.
           </p>
           {cards.length === 0 ? (
@@ -231,7 +231,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                   <img src={card.qrDataUrl} alt={`QR for ${card.name}`} className="h-20 w-20 shrink-0 rounded-lg bg-white p-1" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold text-white">{card.name}</p>
-                    <p className="mono text-[11px] text-crimson-300">{card.teamCode}</p>
+                    <p className="mono text-xs text-crimson-300">{card.teamCode}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <a href={`/ticket/${card.token}`} target="_blank" rel="noreferrer" className="text-xs text-crimson-300 hover:underline inline-flex items-center gap-1">
                         <ExternalLink className="h-3 w-3" /> Virtual ticket

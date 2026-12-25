@@ -48,7 +48,7 @@ export default async function HomePage() {
   return (
     <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
       {settingsError && (
-        <div className="border-b-2 border-ink-700 bg-ink-950/80 px-4 pt-4 sm:px-6 lg:px-10">
+        <div className="page-container border-b-2 border-ink-700 bg-ink-950/80 pt-4">
           <Alert>Setup notice: {settingsError}</Alert>
         </div>
       )}
@@ -58,7 +58,7 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-crimson-700/20 blur-[120px]" aria-hidden="true" />
         <div className="pointer-events-none absolute bottom-0 -left-32 h-[320px] w-[320px] rounded-full bg-crimson-900/30 blur-[100px]" aria-hidden="true" />
 
-        <div className="relative grid items-start gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.35fr_1fr] lg:gap-12 lg:px-10 lg:py-16">
+        <div className="page-container relative grid items-start gap-8 py-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12 lg:py-16">
           <div className="order-1">
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <span className="badge-sys badge-sys-crimson">{EVENT.club} presents</span>
@@ -123,7 +123,7 @@ export default async function HomePage() {
                 <span className="flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-crimson-400 uppercase">
                   <Activity className="h-4 w-4" /> system_monitor
                 </span>
-                <span className="font-mono text-[10px] text-ash-500">LIVE</span>
+                <span className="font-mono text-xs text-ash-500">LIVE</span>
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-xs">
                 <div className="flex items-center justify-between gap-2">
@@ -152,7 +152,7 @@ export default async function HomePage() {
 
       {/* FEATURES — asymmetric 12-col mosaic with full-width banner bands */}
       <section className="border-b-2 border-ink-700 bg-ink-950/40">
-        <div className="px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container py-10 lg:py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <PixelLabel>{"// platform_features"}</PixelLabel>
@@ -176,7 +176,7 @@ export default async function HomePage() {
                   </span>
                   <div>
                     <div className="mb-1 flex items-center gap-3">
-                      <span className="font-mono text-[10px] text-ash-500">01</span>
+                      <span className="font-mono text-xs text-ash-500">01</span>
                       <h3 className="font-display text-lg font-extrabold text-white">Register your team</h3>
                     </div>
                     <p className="font-body text-sm leading-relaxed text-ash-300">
@@ -185,7 +185,7 @@ export default async function HomePage() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-2 self-start border-2 border-ash-200/60 bg-ink-800 px-4 py-2 font-mono text-xs font-bold tracking-wider text-white uppercase md:self-auto">
+                <span className="inline-flex items-center gap-2 self-start border-2 border-ash-200/60 bg-ink-800 px-4 py-2 font-mono text-ui font-bold tracking-wider text-white uppercase md:self-auto">
                   GET STARTED <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>
@@ -205,7 +205,7 @@ export default async function HomePage() {
                   Every registered team receives a unique, cryptographically random QR ticket. Present it at
                   check-in; staff scan it to verify attendance and view your roster.
                 </p>
-                <Link href="/ticket" className="btn-secondary mt-5 !py-2 text-xs">
+                <Link href="/ticket" className="btn-secondary mt-5 !py-2 text-ui">
                   VIEW MY TICKET <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -225,7 +225,7 @@ export default async function HomePage() {
                   The challenge topic, objectives, requirements and grading criteria are revealed at the scheduled
                   time. Nothing is sent to your browser before the reveal.
                 </p>
-                <ul className="mt-4 space-y-1.5 border-t-2 border-ink-700 pt-3 font-mono text-xs">
+                <ul className="mt-4 space-y-1.5 border-t-2 border-ink-700 pt-3 font-mono text-sm">
                   {REVEALED_ITEMS.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-ash-300">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-crimson-400" />
@@ -234,10 +234,10 @@ export default async function HomePage() {
                   ))}
                 </ul>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink-700 pt-3">
-                  <span className="font-mono text-xs text-ash-400">
+                  <span className="font-mono text-sm text-ash-400">
                     REVEAL: <span className="font-bold text-white">{formatTunis(settings?.reveal_at)}</span>
                   </span>
-                  <Link href="/project" className="btn-secondary !py-1.5 text-xs">
+                  <Link href="/project" className="btn-secondary !py-1.5 text-ui">
                     OPEN BRIEF <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -271,10 +271,10 @@ export default async function HomePage() {
                 </div>
                 <div className="lg:col-span-2">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="font-mono text-xs text-ash-400">
+                    <p className="font-mono text-sm text-ash-400">
                       SUBMIT AFTER REVEAL ONLY · DEADLINE <span className="font-bold text-white">{formatTunis(settings?.deadline_at)}</span>
                     </p>
-                    <Link href="/submission" className="btn-primary !py-2 text-xs">
+                    <Link href="/submission" className="btn-primary !py-2 text-ui">
                       OPEN SUBMISSION <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -284,12 +284,12 @@ export default async function HomePage() {
           </div>
 
           {/* Desktop icon strip */}
-          <div className="mt-10 flex flex-wrap gap-2 border-t-2 border-ink-700 pt-6">
+          <div className="mt-10 flex flex-wrap justify-center gap-3 border-t-2 border-ink-700 pt-6">
             {ICON_STRIP.map(({ href, label, icon: Icon }) => (
               <Link
                 key={href}
                 href={href}
-                className="desktop-icon group w-20 border-2 border-transparent px-2 py-2 hover:border-ink-600 hover:bg-ink-900/60"
+                className="desktop-icon group border-2 border-transparent px-2 py-2 hover:border-ink-600 hover:bg-ink-900/60"
               >
                 <span className="flex h-10 w-10 items-center justify-center border-2 border-ink-600 bg-ink-800 text-crimson-400 group-hover:border-crimson-600 group-hover:text-crimson-300">
                   <Icon className="h-5 w-5" />
@@ -303,7 +303,7 @@ export default async function HomePage() {
 
       {/* ANNOUNCEMENTS — feed + live system log */}
       <section className="border-t-2 border-ink-700 bg-ink-950/70">
-        <div className="px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+        <div className="page-container py-10 lg:py-16">
           <div className="mb-8 flex flex-wrap items-center gap-3">
             <Megaphone className="h-6 w-6 text-crimson-500" />
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Announcements</h2>

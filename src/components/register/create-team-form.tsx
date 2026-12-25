@@ -87,15 +87,15 @@ export function CreateTeamForm({ leaderEmail }: { leaderEmail: string }) {
           className="field"
           placeholder="Null Pointers"
         />
-        {errors.name && <p id="team-name-error" className="mt-1.5 text-xs text-crimson-300">{errors.name}</p>}
+        {errors.name && <p id="team-name-error" className="mt-1.5 text-sm text-crimson-300">{errors.name}</p>}
       </div>
 
       <div>
         <div className="flex items-center justify-between gap-3">
           <span className="label !mb-0">Team members ({EVENT.minTeamSize}–{EVENT.maxTeamSize} total, leader included)</span>
-          <span className="text-xs mono text-ash-400">You are the leader ({leaderEmail})</span>
+          <span className="text-sm mono text-ash-400">You are the leader ({leaderEmail})</span>
         </div>
-        <p className="mt-2 text-xs text-ash-400">
+        <p className="mt-2 text-sm text-ash-400">
           Invite {minInvites}–{maxInvites} teammates by email. Existing accounts are added immediately; new accounts
           are automatically linked when they sign up with the invited email.
         </p>
@@ -126,7 +126,7 @@ export function CreateTeamForm({ leaderEmail }: { leaderEmail: string }) {
                 )}
               </div>
               {errors.emails?.[index] && (
-                <p id={`member-email-error-${index}`} className="mt-1.5 text-xs text-crimson-300">
+                <p id={`member-email-error-${index}`} className="mt-1.5 text-sm text-crimson-300">
                   {errors.emails[index]}
                 </p>
               )}
@@ -134,13 +134,13 @@ export function CreateTeamForm({ leaderEmail }: { leaderEmail: string }) {
           ))}
         </div>
         {emails.length < maxInvites && (
-          <button type="button" onClick={addEmail} className="btn-secondary mt-3 !py-2 text-xs">
+          <button type="button" onClick={addEmail} className="btn-secondary mt-3 !py-2 text-sm">
             <Plus className="h-3.5 w-3.5" /> Add teammate
           </button>
         )}
       </div>
 
-      <div className="surface-muted flex items-start gap-3 p-4 text-xs text-ash-400">
+      <div className="surface-muted flex items-start gap-3 p-4 text-sm text-ash-400">
         <Users className="mt-0.5 h-4 w-4 shrink-0 text-crimson-400" />
         <p>
           Each participant can belong to only one team, and each team has exactly one leader. Your unique QR ticket is

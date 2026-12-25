@@ -39,7 +39,7 @@ export function EventSettingsForm({
 
       <div className="surface p-6 sm:p-8 slide-up">
         <h2 className="text-lg font-bold text-white">Visibility & timing</h2>
-        <p className="mt-1 text-xs text-ash-400">
+        <p className="mt-1 text-sm text-ash-400">
           All times are entered and displayed in Africa/Tunis. The topic is never sent to the browser while hidden or
           before the reveal time.
         </p>
@@ -48,7 +48,7 @@ export function EventSettingsForm({
           <label className="surface-muted flex cursor-pointer items-center justify-between gap-3 p-4">
             <div>
               <span className="text-sm font-bold text-white">Publish topic</span>
-              <p className="mt-0.5 text-xs text-ash-400">Must be on for the topic to appear after reveal_at.</p>
+              <p className="mt-0.5 text-sm text-ash-400">Must be on for the topic to appear after reveal_at.</p>
             </div>
             <input type="hidden" name="topicPublished" value={String(topicPublished)} />
             <input
@@ -62,7 +62,7 @@ export function EventSettingsForm({
           <label className="surface-muted flex cursor-pointer items-center justify-between gap-3 p-4">
             <div>
               <span className="text-sm font-bold text-white">Registration open</span>
-              <p className="mt-0.5 text-xs text-ash-400">Allow leaders to create teams.</p>
+              <p className="mt-0.5 text-sm text-ash-400">Allow leaders to create teams.</p>
             </div>
             <input type="hidden" name="registrationOpen" value={String(registrationOpen)} />
             <input
@@ -133,11 +133,11 @@ export function EventSettingsForm({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-white">Grading criteria</h2>
-            <p className="mt-1 text-xs text-ash-400">Weights are displayed on the project page after reveal.</p>
+            <p className="mt-1 text-sm text-ash-400">Weights are displayed on the project page after reveal.</p>
           </div>
           <button
             type="button"
-            className="btn-secondary !py-1.5 text-xs"
+            className="btn-secondary !py-1.5 text-sm"
             onClick={() => setCriteria((prev) => [...prev, { name: "", weight: 10, description: "" }])}
           >
             <Plus className="h-3.5 w-3.5" /> Add criterion

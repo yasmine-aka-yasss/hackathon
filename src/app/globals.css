@@ -26,6 +26,22 @@
   --font-pixel: "Press Start 2P", "Courier New", monospace;
   --font-jp: "DotGothic16", "DotGothic", sans-serif;
 
+  /* Readable retro type scale: 14px labels, 15px nav/buttons, 18px+ body, 28px+ section headings */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.375rem;
+  --text-sm: 1.125rem;
+  --text-sm--line-height: 1.75rem;
+  --text-base: 1.1875rem;
+  --text-base--line-height: 1.875rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.875rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+
   --animate-fade-in: fade-in 300ms ease-out both;
   --animate-slide-up: slide-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-glitch: glitch 4s steps(1) infinite;
@@ -83,6 +99,8 @@ body {
 }
 
 body {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
   background-color: var(--color-ink-950);
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -20%, rgba(185, 28, 28, 0.20), transparent 70%),
@@ -116,6 +134,11 @@ body {
 }
 
 @layer components {
+  /* --- Centered, consistent page composition --- */
+  .page-container {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
   /* --- Retro window chrome (Win95/98 bevel) --- */
   .window {
     @apply relative border-2 border-ash-200/70 bg-ink-900/95;
@@ -135,13 +158,13 @@ body {
     box-shadow: inset 0 1px 0 rgba(252, 165, 165, 0.35);
   }
   .titlebar-text {
-    @apply flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-wider text-crimson-200 uppercase;
+    @apply flex items-center gap-1.5 font-mono text-xs font-bold leading-none tracking-wider text-crimson-200 uppercase;
   }
   .titlebar-controls {
     @apply flex items-center gap-1;
   }
   .titlebar-btn {
-    @apply flex h-5 w-5 items-center justify-center border border-ash-200/60 bg-ink-800 text-[10px] font-bold text-ash-200 leading-none;
+    @apply flex h-5 w-5 items-center justify-center border border-ash-200/60 bg-ink-800 text-xs font-bold text-ash-200 leading-none;
     box-shadow: inset 1px 1px 0 rgba(201, 186, 190, 0.4), inset -1px -1px 0 rgba(0, 0, 0, 0.8);
   }
   .titlebar-btn:active {
@@ -150,7 +173,7 @@ body {
 
   /* --- System buttons (raised bevel) --- */
   .btn-sys {
-    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/70 bg-ink-800 px-4 py-2 font-mono text-xs font-bold tracking-wide text-ash-200 uppercase;
+    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/70 bg-ink-800 px-4 py-2 font-mono text-ui font-bold tracking-wide text-ash-200 uppercase;
     box-shadow:
       inset 1px 1px 0 rgba(201, 186, 190, 0.4),
       inset -1px -1px 0 rgba(0, 0, 0, 0.9),
@@ -216,10 +239,10 @@ body {
 
   /* --- Labels, badges, terminal, pixel --- */
   .label-sys {
-    @apply mb-1.5 block font-mono text-[10px] font-bold tracking-widest text-ash-400 uppercase;
+    @apply mb-1.5 block font-mono text-xs font-bold tracking-widest text-ash-400 uppercase;
   }
   .badge-sys {
-    @apply inline-flex items-center gap-1 border border-ash-200/50 bg-ink-800 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-ash-300 uppercase;
+    @apply inline-flex items-center gap-1 border border-ash-200/50 bg-ink-800 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-ash-300 uppercase;
   }
   .badge-sys-crimson {
     @apply border-crimson-500/60 bg-crimson-950/80 text-crimson-300;
@@ -228,7 +251,7 @@ body {
     @apply border-emerald-600/60 bg-emerald-950/70 text-emerald-300;
   }
   .terminal {
-    @apply border-2 border-ink-700 bg-ink-950 p-3 font-mono text-[12px] leading-relaxed text-ash-300;
+    @apply border-2 border-ink-700 bg-ink-950 p-3 font-mono text-sm leading-relaxed text-ash-300;
     box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.9), inset -1px -1px 0 rgba(201, 186, 190, 0.18);
   }
   .terminal-crimson {
@@ -304,7 +327,7 @@ body {
 
   /* --- Status bar --- */
   .statusbar {
-    @apply flex flex-wrap items-center justify-between gap-2 border-t-2 border-ink-700 bg-ink-900 px-3 py-1 font-mono text-[10px] text-ash-400;
+    @apply flex flex-wrap items-center justify-between gap-2 border-t-2 border-ink-700 bg-ink-900 font-mono text-xs leading-none text-ash-400;
     box-shadow: inset 0 1px 0 rgba(201, 186, 190, 0.15);
   }
 
@@ -324,7 +347,7 @@ body {
 
   /* --- Legacy aliases → retro styling (kept so existing forms/panels restyle) --- */
   .label {
-    @apply mb-1.5 block font-mono text-[10px] font-bold tracking-widest text-ash-400 uppercase;
+    @apply mb-1.5 block font-mono text-xs font-bold tracking-widest text-ash-400 uppercase;
   }
   .field {
     @apply w-full border-2 border-ink-700 bg-ink-950 px-3 py-2 font-mono text-sm text-ash-200 placeholder:text-ash-400/60;
@@ -340,7 +363,7 @@ body {
       0 0 0 2px var(--color-crimson-700);
   }
   .btn-primary {
-    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/70 bg-crimson-700 px-4 py-2 font-mono text-xs font-bold tracking-wide text-white uppercase;
+    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/70 bg-crimson-700 px-4 py-2 font-mono text-ui font-bold tracking-wide text-white uppercase;
     box-shadow:
       inset 1px 1px 0 rgba(252, 165, 165, 0.5),
       inset -1px -1px 0 rgba(0, 0, 0, 0.9),
@@ -354,7 +377,7 @@ body {
     cursor: not-allowed;
   }
   .btn-secondary {
-    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/70 bg-ink-800 px-4 py-2 font-mono text-xs font-bold tracking-wide text-ash-200 uppercase;
+    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/70 bg-ink-800 px-4 py-2 font-mono text-ui font-bold tracking-wide text-ash-200 uppercase;
     box-shadow:
       inset 1px 1px 0 rgba(201, 186, 190, 0.4),
       inset -1px -1px 0 rgba(0, 0, 0, 0.9),
@@ -368,13 +391,13 @@ body {
     cursor: not-allowed;
   }
   .btn-ghost {
-    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ink-600 bg-ink-800/60 px-4 py-2 font-mono text-xs font-bold tracking-wide text-ash-300 uppercase;
+    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ink-600 bg-ink-800/60 px-4 py-2 font-mono text-ui font-bold tracking-wide text-ash-300 uppercase;
   }
   .btn-ghost:hover {
     background: var(--color-ink-700);
   }
   .btn-danger {
-    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/60 bg-crimson-950 px-4 py-2 font-mono text-xs font-bold tracking-wide text-crimson-200 uppercase;
+    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ash-200/60 bg-crimson-950 px-4 py-2 font-mono text-ui font-bold tracking-wide text-crimson-200 uppercase;
     box-shadow:
       inset 1px 1px 0 rgba(201, 186, 190, 0.3),
       inset -1px -1px 0 rgba(0, 0, 0, 0.9),
@@ -399,13 +422,13 @@ body {
     box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.9), inset -1px -1px 0 rgba(201, 186, 190, 0.12);
   }
   .badge-crimson {
-    @apply inline-flex items-center gap-1 border border-crimson-500/60 bg-crimson-950/80 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-crimson-300 uppercase;
+    @apply inline-flex items-center gap-1 border border-crimson-500/60 bg-crimson-950/80 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-crimson-300 uppercase;
   }
   .badge-success {
-    @apply inline-flex items-center gap-1 border border-emerald-600/60 bg-emerald-950/70 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-emerald-300 uppercase;
+    @apply inline-flex items-center gap-1 border border-emerald-600/60 bg-emerald-950/70 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-emerald-300 uppercase;
   }
   .badge {
-    @apply inline-flex items-center gap-1 border border-ink-600 bg-ink-800 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-ash-300 uppercase;
+    @apply inline-flex items-center gap-1 border border-ink-600 bg-ink-800 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-ash-300 uppercase;
   }
   .surface-elevated {
     @apply border-2 border-crimson-800/70 bg-ink-900;
@@ -422,7 +445,7 @@ body {
     @apply mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl;
   }
   .section-badge {
-    @apply inline-flex items-center gap-1 border border-ash-200/50 bg-ink-800 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-ash-300 uppercase;
+    @apply inline-flex items-center gap-1 border border-ash-200/50 bg-ink-800 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-ash-300 uppercase;
   }
   .page-title {
     @apply mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl;
@@ -586,7 +609,7 @@ button:not(.pixel),
   flex-direction: column;
   align-items: center;
   gap: 0.35rem;
-  width: 88px;
+  width: 104px;
   padding: 0.5rem 0.25rem;
   text-align: center;
   color: var(--color-ash-200);
@@ -597,7 +620,7 @@ button:not(.pixel),
 }
 .desktop-icon-label {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.1;
   font-weight: 700;
   text-transform: uppercase;
