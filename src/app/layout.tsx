@@ -20,7 +20,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const user = ctx ? { fullName: ctx.profile.full_name, role: ctx.profile.role } : null;
 
   return (
-    <html lang="en" className={`${fontVariables.display} ${fontVariables.body} ${fontVariables.mono} ${fontVariables.pixel}`}>
+    <html
+      lang="en"
+      className={`${fontVariables.display} ${fontVariables.body} ${fontVariables.mono} ${fontVariables.pixel} ${fontVariables.jp}`}
+    >
       <body className="flex min-h-screen flex-col">
         <ScanOverlay />
         <CursorReticle />

@@ -119,8 +119,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
       {error && <Alert>{error}</Alert>}
       {notice && <Alert tone="success">{notice}</Alert>}
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <div className="surface p-6 sm:p-8 slide-up">
+      <div className="surface p-6 sm:p-8 slide-up">
           <h2 className="flex items-center gap-2 text-lg font-bold text-white">
             <QrCode className="h-5 w-5 text-crimson-400" /> Verify a ticket
           </h2>
@@ -185,7 +184,7 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
             <div className="mt-6 border-t border-ink-700/60 pt-5">
               {result.found && result.team ? (
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-300">
+                  <div className="flex items-center gap-2 text-crimson-300">
                     <CheckCircle2 className="h-5 w-5" />
                     <span className="font-bold">Valid ticket — {result.team.name}</span>
                   </div>
@@ -211,12 +210,13 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                 </div>
               ) : (
                 <Alert>Invalid ticket: no team matches this QR code.</Alert>
-              )}
-            </div>
           )}
         </div>
+          )}
 
-        <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
+      </div>
+
+      <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
           <h2 className="text-lg font-bold text-white">Generated team QR codes</h2>
           <p className="mt-1 text-xs text-ash-400">
             Each team has a unique 64-character random token. Regenerating invalidates the old ticket immediately.
@@ -265,6 +265,5 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
           )}
         </div>
       </div>
-    </div>
   );
 }

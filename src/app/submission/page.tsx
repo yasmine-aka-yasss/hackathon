@@ -50,22 +50,22 @@ export default async function SubmissionPage() {
     : null;
 
   return (
-    <div className="relative">
+    <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -right-24 top-0 h-[340px] w-[340px] rounded-full bg-crimson-700/20 blur-[110px]" />
-        <div className="relative mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="relative px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
           <PixelLabel>{"// {team.team_code}"}</PixelLabel>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Project <span className="text-crimson-400">submission</span>
           </h1>
-          <p className="mt-4 max-w-2xl font-mono text-[11px] leading-relaxed text-ash-400 sm:text-sm">
+          <p className="mt-4 max-w-2xl font-mono text-xs leading-relaxed text-ash-400 sm:text-sm">
             One presentation (Canva, Google Slides or PowerPoint) and one GitHub repository per team. Editable until the
             deadline.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1400px] space-y-8 px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <div className="space-y-8 px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="window p-5">
             <p className="label-sys">Status</p>
@@ -90,7 +90,7 @@ export default async function SubmissionPage() {
               <h2 className="mt-4 font-display text-2xl font-extrabold text-white">
                 Submissions open when the topic is revealed
               </h2>
-              <p className="mx-auto mt-3 max-w-lg font-mono text-[11px] leading-relaxed text-ash-400">
+              <p className="mx-auto mt-3 max-w-lg font-mono text-xs leading-relaxed text-ash-400">
                 The topic has not been revealed yet. Come back after the reveal time to submit your presentation and
                 repository.
               </p>
@@ -115,7 +115,7 @@ export default async function SubmissionPage() {
                   <h2 className="font-display text-xl font-extrabold text-white">
                     {submission ? "Edit your submission" : "Submit your project"}
                   </h2>
-                  <p className="mt-1 font-mono text-[11px] text-ash-400">
+                  <p className="mt-1 font-mono text-xs text-ash-400">
                     {isLeader
                       ? "You are the team leader. Changes can be saved until the deadline."
                       : "Read-only view for team members."}

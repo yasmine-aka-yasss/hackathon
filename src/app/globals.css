@@ -20,10 +20,11 @@
   --color-ash-300: #c9babe;
   --color-ash-200: #e3dade;
 
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Silkscreen", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+  --font-mono: "VT323", "Courier New", monospace;
   --font-pixel: "Press Start 2P", "Courier New", monospace;
+  --font-jp: "DotGothic16", "DotGothic", sans-serif;
 
   --animate-fade-in: fade-in 300ms ease-out both;
   --animate-slide-up: slide-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -448,4 +449,189 @@ body {
   .badge-sys {
     transition: none !important;
   }
+}
+
+/* --- Redesign additions (unlayered so they beat @layer utilities) --- */
+:root {
+  --font-jp: "DotGothic16", "DotGothic", sans-serif;
+}
+
+.titlebar-text,
+.label-sys,
+.label,
+button:not(.pixel),
+[class*="btn-"],
+[class*="badge-sys"],
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-jp,
+.font-japanese {
+  font-family: var(--font-jp);
+}
+
+/* Green → ash/crimson (no success color outside the ink/crimson/ash palette) */
+.terminal-ok {
+  color: var(--color-ash-300);
+}
+.badge-success,
+.badge-sys-ok {
+  border-color: rgb(var(--color-crimson-500) / 0.6);
+  background: rgb(var(--color-crimson-950) / 0.8);
+  color: var(--color-crimson-300);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #f5eeee;
+  text-shadow: 6px 6px 0 var(--color-crimson-600);
+}
+.hero-title > span {
+  display: block;
+}
+
+/* Full-bleed desktop wallpaper: dithered crimson/ink field + CRT vignette */
+.wallpaper {
+  background-color: var(--color-ink-950);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(185, 28, 28, 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 100% 100%, rgba(139, 18, 26, 0.22), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 0% 0%, rgba(220, 38, 38, 0.14), transparent 70%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(201, 186, 190, 0.025) 0,
+      rgba(201, 186, 190, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.16) 0,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-attachment: fixed;
+}
+
+/* Blocky loading bar */
+.loading-bar {
+  height: 10px;
+  border: 2px solid var(--color-ink-700);
+  background: var(--color-ink-950);
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.9),
+    inset -1px -1px 0 rgba(201, 186, 190, 0.18);
+}
+.loading-bar-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-crimson-600) 0,
+    var(--color-crimson-600) 8px,
+    var(--color-crimson-800) 8px,
+    var(--color-crimson-800) 16px
+  );
+  transition: width 180ms linear;
+}
+.loading-bar-indeterminate .loading-bar-fill {
+  width: 40%;
+  animation: loading-slide 1.1s linear infinite;
+}
+@keyframes loading-slide {
+  0% {
+    margin-left: -40%;
+  }
+  100% {
+    margin-left: 100%;
+  }
+}
+
+/* Scanline bar */
+.scanbar {
+  position: relative;
+  overflow: hidden;
+  height: 3px;
+  background: var(--color-ink-800);
+}
+.scanbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-crimson-500),
+    transparent
+  );
+  animation: scanbar 2.4s linear infinite;
+}
+@keyframes scanbar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Desktop icons */
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 88px;
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+  color: var(--color-ash-200);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+}
+.desktop-icon:hover .desktop-icon-label {
+  color: var(--color-crimson-300);
+}
+.desktop-icon-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Patterned titlebar (Win95/98 wallpaper titlebars) */
+.titlebar-pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-crimson-800) 0,
+    var(--color-crimson-800) 4px,
+    var(--color-crimson-900) 4px,
+    var(--color-crimson-900) 8px
+  );
+}
+
+/* Corner mounts for floating windows */
+.corner-mount {
+  box-shadow:
+    inset 1px 1px 0 rgba(201, 186, 190, 0.35),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.9);
+}
+
+/* Menu / taskbar chrome */
+.menu-bar,
+.taskbar {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+.menu-bar {
+  background: var(--color-ink-800);
+  border-bottom: 2px solid var(--color-ink-700);
+}
+.taskbar {
+  background: var(--color-ink-800);
+  border-top: 2px solid var(--color-ink-700);
 }

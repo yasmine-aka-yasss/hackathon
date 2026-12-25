@@ -21,10 +21,10 @@ export function TerminalBlock({
           </span>
         </div>
       )}
-      <pre className="terminal m-0 overflow-x-auto font-mono text-[11px] leading-relaxed sm:text-xs">
+      <pre className="terminal m-0 overflow-x-auto font-mono text-sm leading-relaxed">
         {children}
       </pre>
-      {footer && <div className="border-t border-ink-700/60 px-3 py-1.5 font-mono text-[10px] text-ash-400">{footer}</div>}
+      {footer && <div className="border-t border-ink-700/60 px-3 py-1.5 font-mono text-xs text-ash-400">{footer}</div>}
     </div>
   );
 }
