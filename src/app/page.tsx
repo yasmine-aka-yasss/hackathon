@@ -9,12 +9,36 @@ import { formatTunis, serverNow } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
-const QUICK_LINKS = [
-  { href: "/register", label: "Register your team", icon: Users, description: `Create one team of ${EVENT.minTeamSize}–${EVENT.maxTeamSize} members.` },
-  { href: "/ticket", label: "QR ticket", icon: Ticket, description: "Your auto-generated check-in pass." },
-  { href: "/project", label: "Project brief", icon: Trophy, description: "Topic, requirements and grading criteria." },
-  { href: "/submission", label: "Submission", icon: ArrowRight, description: "Presentation and GitHub repository." },
-];
+const FEATURES = [
+  {
+    icon: Users,
+    label: "Register your team",
+    description:
+      "Team leaders sign up and create one team of 2–5 members. Invite teammates by email — they join automatically once they sign up with the invited address.",
+    href: "/register",
+  },
+  {
+    icon: Ticket,
+    label: "QR ticket",
+    description:
+      "Every registered team receives a unique, cryptographically random QR ticket. Present it at check-in; staff scan it to verify attendance and view your roster.",
+    href: "/ticket",
+  },
+  {
+    icon: Trophy,
+    label: "Project brief",
+    description:
+      "The challenge topic, objectives, requirements and grading criteria are revealed at the scheduled time. Nothing is sent to your browser before the reveal.",
+    href: "/project",
+  },
+  {
+    icon: ArrowRight,
+    label: "Submission",
+    description:
+      "Submit one presentation (Canva, Google Slides or PowerPoint) and one GitHub repository. Editable by the team leader until the server-enforced deadline.",
+    href: "/submission",
+  },
+] as const;
 
 export default async function HomePage() {
   const now = serverNow();
@@ -38,7 +62,7 @@ export default async function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/register" className="btn-primary">Register your team</Link>
-              <Link href="/schedule" className="btn-secondary">View schedule</Link>
+              <Link href="/login" className="btn-secondary">Member sign in</Link>
             </div>
           </div>
 
@@ -67,21 +91,26 @@ export default async function HomePage() {
       <section>
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <span className="badge-crimson">Get started</span>
-            <h2 className="mt-3 text-2xl font-bold text-white">Everything you need</h2>
+            <span className="badge-crimson">Platform features</span>
+            <h2 className="mt-3 text-2xl font-bold text-white">How the member platform works</h2>
           </div>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {QUICK_LINKS.map((item) => {
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((item) => {
             const Icon = item.icon;
             return (
-              <Link key={item.href} href={item.href} className="surface group p-5 transition hover:border-crimson-700">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-950 text-crimson-400 ring-1 ring-crimson-800/60">
+              <div key={item.href} className="surface p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-950 text-crimson-400 ring-1 ring-crimson-800/60 mb-4">
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 font-semibold text-white group-hover:text-crimson-300">{item.label}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-ash-400">{item.description}</p>
-              </Link>
+                <h3 className="font-semibold text-white">{item.label}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ash-400">{item.description}</p>
+                {item.href === "/register" && (
+                  <Link href={item.href} className="mt-5 inline-flex items-center gap-1.5 btn-primary text-xs">
+                    Get started <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
             );
           })}
         </div>

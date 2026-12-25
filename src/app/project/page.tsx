@@ -1,7 +1,9 @@
 import { Countdown } from "@/components/countdown";
 import { EmptyState, ErrorState } from "@/components/state-cards";
+import { getAuthContext } from "@/lib/data/auth";
 import { getProjectBrief } from "@/lib/data/settings";
 import { formatTunis, serverNow } from "@/lib/time";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Project" };
@@ -29,6 +31,11 @@ function BulletList({ title, items }: { title: string; items: string[] }) {
 export default async function ProjectPage() {
   const now = serverNow();
   const { brief, error } = await getProjectBrief(now);
+  const ctx = await getAuthContext();
+
+  if (ctx?.profile.role === "admin") {
+    redirect("/admin/dashboard");
+  }
 
   if (!brief) {
     return <ErrorState title="Project unavailable" message={error ?? "Event settings could not be loaded."} />;

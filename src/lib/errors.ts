@@ -24,7 +24,7 @@ const RULES: Rule[] = [
   },
   {
     match: /user already registered|already registered|already exists/i,
-    message: "An account with this email already exists.",
+    message: "This email is already associated with an account. Please sign in instead.",
     hint: "Sign in at /login instead. If you forgot your password, ask an organizer to reset it.",
   },
   {
@@ -49,7 +49,7 @@ const RULES: Rule[] = [
   },
   {
     match: /teams_name_key|team name must be between/i,
-    message: "That team name is unavailable.",
+    message: "That team name is already taken.",
     hint: "Team names are unique and must be 2–60 characters. Choose another name.",
   },
   {
@@ -59,8 +59,8 @@ const RULES: Rule[] = [
   },
   {
     match: /team size cannot exceed 5/i,
-    message: "Your team already has the maximum of 5 members.",
-    hint: "Remove a member before inviting someone new.",
+    message: "This team has reached its maximum capacity.",
+    hint: "A team can have at most 5 members including the leader. Remove a member before inviting someone new.",
   },
   {
     match: /team size must be at least 2/i,
@@ -114,8 +114,48 @@ const RULES: Rule[] = [
   },
   {
     match: /invalid email|invalid input syntax|valid email/i,
-    message: "Enter a valid email address.",
+    message: "Please enter a valid email address.",
     hint: "Teammates must be invited using the exact email they will sign in with.",
+  },
+  {
+    match: /this email has not been invited|not been invited to any team/i,
+    message: "This email has not been registered by a team leader.",
+    hint: "Ask your team leader to add your email address before you sign up.",
+  },
+  {
+    match: /team has reached its maximum capacity/i,
+    message: "This team has reached its maximum capacity.",
+    hint: "A team can have at most 5 members including the leader.",
+  },
+  {
+    match: /no team was found|team not found/i,
+    message: "No team was found with these details.",
+    hint: "Check the team name and code, or ask your team leader for the correct information.",
+  },
+  {
+    match: /administrator account|admin_only/i,
+    message: "This account is an administrator.",
+    hint: "Use the administrator sign-in page at /admin/login instead.",
+  },
+  {
+    match: /participant account|member_not_admin/i,
+    message: "This page is for administrators only.",
+    hint: "Use the participant sign-in page at /login instead.",
+  },
+  {
+    match: /missing information|required field|field is required/i,
+    message: "Missing required information.",
+    hint: "Fill in all required fields before submitting.",
+  },
+  {
+    match: /incorrect password|password.*requirements|at least 8 characters/i,
+    message: "Incorrect password.",
+    hint: "Passwords must be at least 8 characters long.",
+  },
+  {
+    match: /duplicate team name|team name.*taken/i,
+    message: "That team name is already taken.",
+    hint: "Team names are unique. Choose another name.",
   },
 ];
 

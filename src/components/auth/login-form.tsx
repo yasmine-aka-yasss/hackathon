@@ -17,13 +17,14 @@ function SubmitButton() {
   );
 }
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm({ next, adminOnly }: { next?: string; adminOnly?: boolean }) {
   const [state, formAction] = useActionState(loginAction, IDLE_STATE);
   const safeNext = next?.startsWith("/") && !next.startsWith("//") ? next : "";
 
   return (
     <form action={formAction} className="space-y-5">
       {safeNext && <input type="hidden" name="next" value={safeNext} />}
+      {adminOnly && <input type="hidden" name="adminOnly" value="true" />}
       {state.error && <Alert title="Sign in failed" hint={state.hint}>{state.error}</Alert>}
       <div>
         <label className="label" htmlFor="login-email">Email</label>

@@ -81,7 +81,7 @@ npm run admin:create -- \
   --name "CyberTrace Admin"
 ```
 
-This creates (or reuses) the Supabase Auth user and sets `profiles.role = 'admin'`, `team_id = NULL`. Admins do not belong to a team. Then sign in at `/login` and open `/admin`.
+This creates (or reuses) the Supabase Auth user and sets `profiles.role = 'admin'`, `team_id = NULL`. Admins do not belong to a team. Then sign in at `/admin/login` and open `/admin`.
 
 ### 5. Run locally
 

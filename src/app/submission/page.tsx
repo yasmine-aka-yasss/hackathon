@@ -8,6 +8,7 @@ import { getTeamContext } from "@/lib/data/teams";
 import { getPresentationDownloadUrl, getSubmissionByTeam } from "@/lib/data/submissions";
 import { canSubmitForTeam } from "@/lib/rules";
 import { formatTunis, isTopicRevealed, serverNow } from "@/lib/time";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Submission" };
@@ -23,13 +24,7 @@ export default async function SubmissionPage() {
     return <ErrorState title="Sign in required" message="Sign in to view or submit your project." retryHref="/login" />;
   }
   if (ctx.profile.role === "admin") {
-    return (
-      <EmptyState
-        title="Admin view"
-        description="Review and download team submissions in the admin dashboard."
-        action={{ href: "/admin/submissions", label: "Open submissions" }}
-      />
-    );
+    redirect("/admin/submissions");
   }
 
   const { team, members } = await getTeamContext(ctx.profile);

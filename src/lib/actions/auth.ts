@@ -9,6 +9,8 @@ import { getProfile } from "@/lib/data/auth";
 import type { ActionState } from "./types";
 import { friendlyActionState } from "./types";
 
+const MEMBER_LOGIN = "/login";
+
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const supabase = await getSupabaseServer();
   if (!supabase) return { ok: false, error: SUPABASE_NOT_CONFIGURED_MESSAGE };
@@ -30,12 +32,17 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   if (error) return friendlyActionState(error);
 
   const rawNext = formData.get("next");
+  const adminOnly = formData.get("adminOnly") === "true";
+
   if (typeof rawNext === "string" && rawNext.startsWith("/") && !rawNext.startsWith("//")) {
     redirect(rawNext);
   }
 
   const profile = await getProfile(data.user.id);
-  redirect(profile?.role === "admin" ? "/admin" : "/register");
+  if (adminOnly && profile?.role !== "admin") {
+    redirect(`${MEMBER_LOGIN}?error=admin_only`);
+  }
+  redirect(profile?.role === "admin" ? "/admin/dashboard" : "/member/dashboard");
 }
 
 export async function signupLeaderAction(
@@ -84,10 +91,15 @@ export async function signupLeaderAction(
 
   // If the email had a pending member invitation, the DB trigger already linked them.
   const profile = await getProfile(data.user.id);
+  const rawNext = formData.get("next");
+  const next =
+    typeof rawNext === "string" && rawNext.startsWith("/") && !rawNext.startsWith("//")
+      ? rawNext
+      : "/register";
   if (profile?.team_id) {
-    redirect("/register");
+    redirect(next);
   }
-  return { ok: true, message: "Account created! Now create your team below." };
+  redirect(next);
 }
 
 export async function logoutAction(): Promise<void> {
@@ -105,4 +117,63 @@ export async function isEmailAlreadyRegistered(email: string): Promise<boolean> 
     .eq("email", email.toLowerCase().trim())
     .maybeSingle();
   return Boolean(data);
+}
+
+export interface InvitationCheck {
+  invited: boolean;
+  teamId: string | null;
+  teamName: string | null;
+  teamCode: string | null;
+  leaderEmail: string | null;
+  error?: string;
+}
+
+type InvitationResult =
+  | { ok: true; data: InvitationCheck }
+  | { ok: false; error: string; hint?: string };
+
+/** Check whether an email has a pending team invitation (for the "join existing team" flow). */
+export async function checkInvitationAction(
+  email: string,
+): Promise<InvitationResult> {
+  const normalized = email.toLowerCase().trim();
+  if (!EMAIL_SCHEMA.safeParse(normalized).success) {
+    return { ok: false, error: "Enter a valid email address." };
+  }
+
+  const admin = getSupabaseAdmin();
+  const { data: invitation, error } = await admin
+    .from("invitations")
+    .select("id, team_id, email, status, expires_at, teams(name, team_code, leader_id)")
+    .eq("email", normalized)
+    .eq("status", "pending")
+    .gt("expires_at", new Date().toISOString())
+    .order("created_at", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    return { ok: false, error: "Could not verify your invitation. Please try again." };
+  }
+
+  if (!invitation) {
+    return {
+      ok: false,
+      error: "This email has not been invited to any team.",
+      hint: "Ask your team leader to register your email address before you sign up.",
+    };
+  }
+
+  const team = (invitation as unknown as { teams: { name: string | null; team_code: string | null } | null })
+    .teams;
+  return {
+    ok: true,
+    data: {
+      invited: true,
+      teamId: invitation.team_id as string,
+      teamName: team?.name ?? null,
+      teamCode: team?.team_code ?? null,
+      leaderEmail: invitation.email as string,
+    },
+  };
 }

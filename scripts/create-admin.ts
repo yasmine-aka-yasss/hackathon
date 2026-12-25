@@ -74,7 +74,7 @@ async function main() {
   if (updateError) throw updateError;
 
   console.log(`✓ Admin ready: ${email}`);
-  console.log("  Sign in at /login, then open /admin.");
+  console.log("  Sign in at /admin/login, then open /admin.");
 }
 
 main().catch((error) => {

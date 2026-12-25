@@ -12,13 +12,13 @@ describe("friendlyError", () => {
     expect(confirm.hint).toMatch(/confirmation email/i);
 
     const exists = friendlyError("User already registered");
-    expect(exists.message).toMatch(/already exists/i);
+    expect(exists.message).toMatch(/already associated with an account/i);
     expect(exists.hint).toMatch(/sign in/i);
   });
 
   it("maps registration RPC errors to plain-language messages with hints", () => {
     const name = friendlyError('duplicate key value violates unique constraint "teams_name_key"');
-    expect(name.message).toMatch(/team name is unavailable/i);
+    expect(name.message).toMatch(/team name is already taken/i);
     expect(name.hint).toMatch(/unique/i);
 
     const team = friendlyError("You already belong to a team");

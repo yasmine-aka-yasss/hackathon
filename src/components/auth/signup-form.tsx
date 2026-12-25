@@ -23,10 +23,16 @@ function SubmitButton() {
   );
 }
 
-export function SignupForm() {
+export function SignupForm({
+  next = "/register",
+  initialEmail = "",
+}: {
+  next?: string;
+  initialEmail?: string;
+} = {}) {
   const [state, formAction] = useActionState(signupLeaderAction, IDLE_STATE);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [values, setValues] = useState({ fullName: "", email: "", password: "" });
+  const [values, setValues] = useState({ fullName: "", email: initialEmail, password: "" });
 
   const update = (field: keyof FieldErrors, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -34,16 +40,17 @@ export function SignupForm() {
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    const next: FieldErrors = {};
-    if (values.fullName.trim().length < 2) next.fullName = "Enter your full name (at least 2 characters).";
-    if (!EMAIL_RE.test(values.email.trim())) next.email = "Enter a valid email address.";
-    if (values.password.length < 8) next.password = "Use at least 8 characters.";
-    setErrors(next);
-    if (Object.keys(next).length > 0) event.preventDefault();
+    const nextErrors: FieldErrors = {};
+    if (values.fullName.trim().length < 2) nextErrors.fullName = "Enter your full name (at least 2 characters).";
+    if (!EMAIL_RE.test(values.email.trim())) nextErrors.email = "Enter a valid email address.";
+    if (values.password.length < 8) nextErrors.password = "Use at least 8 characters.";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) event.preventDefault();
   };
 
   return (
     <form action={formAction} onSubmit={handleSubmit} noValidate className="space-y-4">
+      {next && <input type="hidden" name="next" value={next} />}
       {state.error && <Alert title="Couldn't create your account" hint={state.hint}>{state.error}</Alert>}
       {state.ok && state.message && (
         <Alert tone="success" hint={state.hint}>{state.message}</Alert>
@@ -107,7 +114,9 @@ export function SignupForm() {
       </div>
       <SubmitButton />
       <p className="text-center text-xs text-ash-400">
-        Already have an account? <span className="font-semibold text-crimson-300">Sign in</span> from the top bar, then create your team.
+        Already have an account?{" "}
+        <a href="/login" className="font-semibold text-crimson-300 hover:text-crimson-400">Sign in</a>
+        from the top bar.
       </p>
     </form>
   );

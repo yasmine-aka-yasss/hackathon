@@ -5,6 +5,7 @@ import { getAuthContext } from "@/lib/data/auth";
 import { getTeamContext } from "@/lib/data/teams";
 import { buildTeamTicket } from "@/lib/data/ticket";
 import { SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/config";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Team Ticket" };
@@ -15,13 +16,7 @@ export default async function TicketPage() {
     return <ErrorState title="Sign in required" message="Sign in to view your team ticket." retryHref="/login" />;
   }
   if (ctx.profile.role === "admin") {
-    return (
-      <EmptyState
-        title="Admins do not have a team ticket"
-        description="Use the QR Verification section of the admin dashboard to generate and scan team tickets."
-        action={{ href: "/admin/qr", label: "Open QR Verification" }}
-      />
-    );
+    redirect("/admin/dashboard");
   }
 
   const { team, members } = await getTeamContext(ctx.profile);
