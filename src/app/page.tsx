@@ -46,9 +46,9 @@ export default async function HomePage() {
     await Promise.all([getPublicSettings(), getAnnouncements()]);
 
   return (
-    <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
+    <div className="relative min-h-[calc(100vh-8rem)]">
       {settingsError && (
-        <div className="page-container border-b-2 border-ink-700 bg-ink-950/80 pt-4">
+        <div className="page-container border-b-2 border-ink-700 bg-transparent/80 pt-4">
           <Alert>Setup notice: {settingsError}</Alert>
         </div>
       )}
@@ -118,7 +118,7 @@ export default async function HomePage() {
               />
             </div>
 
-            <div className="mt-4 border-2 border-ink-700 bg-ink-950/80 p-4">
+            <div className="mt-4 border-2 border-ink-700 bg-transparent/80 p-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-crimson-400 uppercase">
                   <Activity className="h-4 w-4" /> system_monitor
@@ -151,7 +151,7 @@ export default async function HomePage() {
       </section>
 
       {/* FEATURES — asymmetric 12-col mosaic with full-width banner bands */}
-      <section className="border-b-2 border-ink-700 bg-ink-950/40">
+      <section className="border-b-2 border-ink-700 bg-transparent/40">
         <div className="page-container py-10 lg:py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -247,7 +247,7 @@ export default async function HomePage() {
             {/* Submission — full-width split band */}
             <div className="md:col-span-12">
               <div className="surface grid h-full gap-4 p-5 transition-colors duration-200 hover:border-crimson-500/60 sm:p-6 lg:grid-cols-2">
-                <div className="border-2 border-ink-700 bg-ink-950/60 p-4">
+                <div className="border-2 border-ink-700 bg-transparent/60 p-4">
                   <div className="mb-3 flex items-center gap-2">
                     <span className="flex h-9 w-9 items-center justify-center border-2 border-ink-600 bg-crimson-950 text-crimson-400">
                       <Trophy className="h-4 w-4" />
@@ -258,7 +258,7 @@ export default async function HomePage() {
                     Canva link, Google Slides link, or a PowerPoint upload. Exactly one presentation per team.
                   </p>
                 </div>
-                <div className="border-2 border-ink-700 bg-ink-950/60 p-4">
+                <div className="border-2 border-ink-700 bg-transparent/60 p-4">
                   <div className="mb-3 flex items-center gap-2">
                     <span className="flex h-9 w-9 items-center justify-center border-2 border-ink-600 bg-crimson-950 text-crimson-400">
                       <Terminal className="h-4 w-4" />
@@ -302,7 +302,7 @@ export default async function HomePage() {
       </section>
 
       {/* ANNOUNCEMENTS — feed + live system log */}
-      <section className="border-t-2 border-ink-700 bg-ink-950/70">
+      <section className="border-t-2 border-ink-700 bg-transparent/70">
         <div className="page-container py-10 lg:py-16">
           <div className="mb-8 flex flex-wrap items-center gap-3">
             <Megaphone className="h-6 w-6 text-crimson-500" />

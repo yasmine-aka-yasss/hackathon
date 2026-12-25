@@ -138,7 +138,7 @@ export default async function AdminOverviewPage() {
               </Link>
             ))}
           </div>
-          <div className="border-t-2 border-ink-700 bg-ink-950/80 p-5 sm:p-6">
+          <div className="border-t-2 border-ink-700 bg-transparent/80 p-5 sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <span className="block font-mono text-xs font-bold tracking-[0.15em] text-ash-400 uppercase">
@@ -256,7 +256,7 @@ export default async function AdminOverviewPage() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="group flex items-center justify-between gap-3 border-2 border-ink-700 bg-ink-950/70 px-3 py-2.5 transition-colors hover:border-crimson-600 hover:bg-ink-950"
+                      className="group flex items-center justify-between gap-3 border-2 border-ink-700 bg-transparent/70 px-3 py-2.5 transition-colors hover:border-crimson-600 hover:bg-transparent"
                     >
                       <span className="flex min-w-0 items-center gap-2.5 font-mono text-sm text-ash-300 group-hover:text-white">
                         <Icon className="h-4 w-4 shrink-0 text-crimson-400" />

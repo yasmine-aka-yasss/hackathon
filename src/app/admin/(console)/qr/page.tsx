@@ -83,7 +83,7 @@ export default async function AdminQrPage() {
                   <dd className="font-bold text-white">invalidate old</dd>
                 </div>
               </dl>
-              <div className="mt-4 flex items-start gap-2 border border-ink-700 bg-ink-950/60 p-3 font-mono text-sm text-ash-300">
+              <div className="mt-4 flex items-start gap-2 border border-ink-700 bg-transparent/60 p-3 font-mono text-sm text-ash-300">
                 <Activity className="mt-0.5 h-4 w-4 shrink-0 text-crimson-400" />
                 <span>
                   Verification is server-side. Regenerating a token immediately invalidates the previous ticket link.
@@ -104,7 +104,7 @@ export default async function AdminQrPage() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="group flex items-center justify-between gap-3 border-2 border-ink-700 bg-ink-950/60 px-3 py-2.5 transition-colors hover:border-crimson-600 hover:bg-ink-950"
+                    className="group flex items-center justify-between gap-3 border-2 border-ink-700 bg-transparent/60 px-3 py-2.5 transition-colors hover:border-crimson-600 hover:bg-transparent"
                   >
                     <span className="flex min-w-0 items-center gap-2 font-mono text-ui text-ash-300 group-hover:text-white">
                       <Icon className="h-4 w-4 shrink-0 text-crimson-400" />

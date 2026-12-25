@@ -92,7 +92,7 @@
 
 html,
 body {
-  background-color: var(--color-ink-950);
+  background-color: transparent;
   color: #f5eeee;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -148,7 +148,7 @@ body {
       0 12px 40px -18px rgba(0, 0, 0, 0.95);
   }
   .window-sunken {
-    @apply relative border-2 border-ink-700 bg-ink-950/90;
+    @apply relative border-2 border-ink-700 bg-transparent/90;
     box-shadow:
       inset 1px 1px 0 rgba(0, 0, 0, 0.9),
       inset -1px -1px 0 rgba(201, 186, 190, 0.28);
@@ -220,7 +220,7 @@ body {
 
   /* --- System inputs (sunken) --- */
   .field-sys {
-    @apply w-full border-2 border-ink-700 bg-ink-950 px-3 py-2 font-mono text-sm text-ash-200 placeholder:text-ash-400/60;
+    @apply w-full border-2 border-ink-700 bg-transparent px-3 py-2 font-mono text-sm text-ash-200 placeholder:text-ash-400/60;
     box-shadow:
       inset 1px 1px 0 rgba(0, 0, 0, 0.9),
       inset -1px -1px 0 rgba(201, 186, 190, 0.18);
@@ -251,7 +251,7 @@ body {
     @apply border-emerald-600/60 bg-emerald-950/70 text-emerald-300;
   }
   .terminal {
-    @apply border-2 border-ink-700 bg-ink-950 p-3 font-mono text-sm leading-relaxed text-ash-300;
+    @apply border-2 border-ink-700 bg-transparent p-3 font-mono text-sm leading-relaxed text-ash-300;
     box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.9), inset -1px -1px 0 rgba(201, 186, 190, 0.18);
   }
   .terminal-crimson {
@@ -350,7 +350,7 @@ body {
     @apply mb-1.5 block font-mono text-xs font-bold tracking-widest text-ash-400 uppercase;
   }
   .field {
-    @apply w-full border-2 border-ink-700 bg-ink-950 px-3 py-2 font-mono text-sm text-ash-200 placeholder:text-ash-400/60;
+    @apply w-full border-2 border-ink-700 bg-transparent px-3 py-2 font-mono text-sm text-ash-200 placeholder:text-ash-400/60;
     box-shadow:
       inset 1px 1px 0 rgba(0, 0, 0, 0.9),
       inset -1px -1px 0 rgba(201, 186, 190, 0.18);
@@ -418,7 +418,7 @@ body {
       0 12px 40px -24px rgba(0, 0, 0, 0.9);
   }
   .surface-muted {
-    @apply border-2 border-ink-700 bg-ink-950/80;
+    @apply border-2 border-ink-700 bg-transparent/80;
     box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.9), inset -1px -1px 0 rgba(201, 186, 190, 0.12);
   }
   .badge-crimson {

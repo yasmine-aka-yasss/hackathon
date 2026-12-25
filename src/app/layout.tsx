@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ScanOverlay } from "@/components/os/scan-overlay";
 import { CursorReticle } from "@/components/os/cursor-reticle";
+import { HauntedBackground } from "@/components/os/haunted-background";
 import { EVENT } from "@/lib/config";
 import { getAuthContext } from "@/lib/data/auth";
 
@@ -25,10 +26,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${fontVariables.display} ${fontVariables.body} ${fontVariables.mono} ${fontVariables.pixel} ${fontVariables.jp}`}
     >
       <body className="flex min-h-screen flex-col">
+        <HauntedBackground />
         <ScanOverlay />
         <CursorReticle />
         <SiteHeader user={user} />
-        <main className="flex-1">{children}</main>
+        <main className="relative z-10 flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

@@ -24,7 +24,7 @@ export default async function RegisterChoicePage() {
   }
 
   return (
-    <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
+    <div className="relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -right-32 -top-24 h-[400px] w-[400px] rounded-full bg-crimson-700/20 blur-[110px]" />
         <div className="page-container relative py-12 lg:py-16">

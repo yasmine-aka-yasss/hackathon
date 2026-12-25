@@ -34,7 +34,7 @@ export default function RegisterJoinPage() {
   };
 
   return (
-    <div className="wallpaper relative min-h-[calc(100vh-8rem)]">
+    <div className="relative min-h-[calc(100vh-8rem)]">
       <section className="relative overflow-hidden border-b-2 border-ink-700">
         <div className="pointer-events-none absolute -left-24 top-0 h-[340px] w-[340px] rounded-full bg-crimson-700/20 blur-[110px]" />
         <div className="page-container relative py-12 lg:py-16">
