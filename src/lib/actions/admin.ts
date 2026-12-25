@@ -113,9 +113,11 @@ export async function updateEventSettingsAction(
   if (error) return friendlyActionState(error);
 
   revalidatePath("/");
+  revalidatePath("/member/dashboard");
   revalidatePath("/project");
   revalidatePath("/submission");
   revalidatePath("/register");
+  revalidatePath("/member/dashboard");
   revalidatePath("/admin");
   revalidatePath("/admin/project");
   return { ok: true, message: "Event settings saved." };
@@ -149,6 +151,7 @@ export async function createAnnouncementAction(
   if (error) return friendlyActionState(error);
 
   revalidatePath("/");
+  revalidatePath("/member/dashboard");
   revalidatePath("/admin/announcements");
   return { ok: true, message: "Announcement published." };
 }
@@ -162,6 +165,7 @@ export async function deleteAnnouncementAction(formData: FormData): Promise<Acti
     .eq("id", String(formData.get("id") ?? ""));
   if (error) return friendlyActionState(error);
   revalidatePath("/");
+  revalidatePath("/member/dashboard");
   revalidatePath("/admin/announcements");
   return { ok: true, data: undefined };
 }
@@ -264,6 +268,7 @@ async function callAdminRpc(name: string, params: Record<string, unknown>): Prom
   revalidatePath("/admin/teams");
   revalidatePath("/admin");
   revalidatePath("/register");
+  revalidatePath("/member/dashboard");
   revalidatePath("/ticket");
   return { ok: true, data: undefined };
 }

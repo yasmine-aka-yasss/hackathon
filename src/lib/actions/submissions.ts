@@ -103,6 +103,7 @@ export async function submitProjectAction(
   }
 
   revalidatePath("/submission");
+  revalidatePath("/member/dashboard");
   revalidatePath("/admin/submissions");
   revalidatePath("/admin");
   return { ok: true, message: "Project submitted successfully. You can edit it until the deadline." };

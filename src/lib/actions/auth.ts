@@ -9,8 +9,6 @@ import { getProfile } from "@/lib/data/auth";
 import type { ActionState } from "./types";
 import { friendlyActionState } from "./types";
 
-const MEMBER_LOGIN = "/login";
-
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const supabase = await getSupabaseServer();
   if (!supabase) return { ok: false, error: SUPABASE_NOT_CONFIGURED_MESSAGE };
@@ -32,16 +30,12 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   if (error) return friendlyActionState(error);
 
   const rawNext = formData.get("next");
-  const adminOnly = formData.get("adminOnly") === "true";
 
   if (typeof rawNext === "string" && rawNext.startsWith("/") && !rawNext.startsWith("//")) {
     redirect(rawNext);
   }
 
   const profile = await getProfile(data.user.id);
-  if (adminOnly && profile?.role !== "admin") {
-    redirect(`${MEMBER_LOGIN}?error=admin_only`);
-  }
   redirect(profile?.role === "admin" ? "/admin/dashboard" : "/member/dashboard");
 }
 

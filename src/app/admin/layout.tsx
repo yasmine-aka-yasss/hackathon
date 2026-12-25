@@ -11,7 +11,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <ErrorState
         title="Sign in required"
         message="Sign in with an admin account to access the dashboard."
-        retryHref="/login"
+        retryHref="/admin/login"
       />
     );
   }
@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <ErrorState
         title="Admin access required"
         message="Your account does not have administrator permissions."
-        retryHref="/"
+        retryHref="/admin/dashboard"
       />
     );
   }

@@ -6,9 +6,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 const ADMIN_PREFIX = "/admin";
 const ADMIN_LOGIN = `${ADMIN_PREFIX}/login`;
 const MEMBER_LOGIN = "/login";
-// /register sub-pages (choice, create, join) handle their own auth and must be
-// accessible to unsigned users. Member dashboard and ticket/project/submission are protected.
-const MEMBER_PROTECTED = ["/member/dashboard", "/ticket", "/project", "/submission"];
+const MEMBER_DASHBOARD = "/member/dashboard";
+// Member-only routes that admins must not access.
+const MEMBER_ROUTES = ["/register", "/member/dashboard", "/ticket", "/project", "/submission"];
+// Public pages accessible without authentication.
+const PUBLIC_ROUTES = ["/", "/schedule", "/about"];
 
 /** Role of the authenticated user, fetched from profiles. */
 async function getUserRole(supabase: SupabaseClient): Promise<"admin" | "leader" | "member" | null> {
@@ -20,11 +22,18 @@ async function getUserRole(supabase: SupabaseClient): Promise<"admin" | "leader"
   return (data as { role: string } | null)?.role as "admin" | "leader" | "member" | null;
 }
 
+function isMemberRoute(pathname: string): boolean {
+  return MEMBER_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
+function isPublicRoute(pathname: string): boolean {
+  // Public virtual ticket links use /ticket/[token] and must not require login.
+  if (/^\/ticket\/[a-f0-9]{64}\/?$/.test(pathname)) return true;
+  return PUBLIC_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
-  // Public virtual ticket links use /ticket/[token] and must not require login.
-  const isPublicTicket = /^\/ticket\/[a-f0-9]{64}\/?$/.test(pathname);
 
   const { url, anonKey, configured } = getSupabaseConfig();
   if (!configured) {
@@ -69,20 +78,33 @@ export async function proxy(request: NextRequest) {
         return NextResponse.redirect(redirect);
       }
       if (isAuthenticated) {
+        // A member trying to reach the admin login.
         const redirect = request.nextUrl.clone();
         redirect.pathname = MEMBER_LOGIN;
-        redirect.searchParams.set("error", "admin_only");
         return NextResponse.redirect(redirect);
       }
       return NextResponse.next();
     }
+    // All other admin routes require admin role.
     if (!isAdmin) {
       const redirect = request.nextUrl.clone();
       redirect.pathname = isAuthenticated ? MEMBER_LOGIN : ADMIN_LOGIN;
-      redirect.searchParams.set(
-        "error",
-        isAuthenticated ? "member_not_admin" : "admin_login_required",
-      );
+      return NextResponse.redirect(redirect);
+    }
+    return NextResponse.next();
+  }
+
+  // ----- Member routes -----
+  if (isMemberRoute(pathname) && !isPublicRoute(pathname)) {
+    if (isAdmin) {
+      const redirect = request.nextUrl.clone();
+      redirect.pathname = `${ADMIN_PREFIX}/dashboard`;
+      return NextResponse.redirect(redirect);
+    }
+    if (!isAuthenticated) {
+      const redirect = request.nextUrl.clone();
+      redirect.pathname = MEMBER_LOGIN;
+      redirect.searchParams.set("next", pathname);
       return NextResponse.redirect(redirect);
     }
     return NextResponse.next();
@@ -92,31 +114,12 @@ export async function proxy(request: NextRequest) {
   if (pathname === MEMBER_LOGIN) {
     if (isAdmin) {
       const redirect = request.nextUrl.clone();
-      redirect.pathname = `${ADMIN_PREFIX}/`;
+      redirect.pathname = `${ADMIN_PREFIX}/dashboard`;
       return NextResponse.redirect(redirect);
     }
     if (isAuthenticated) {
       const redirect = request.nextUrl.clone();
-      redirect.pathname = "/member/dashboard";
-      return NextResponse.redirect(redirect);
-    }
-    return NextResponse.next();
-  }
-
-  // ----- Member-protected routes -----
-  const isMemberProtected = MEMBER_PROTECTED.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`),
-  );
-  if (isMemberProtected && !isPublicTicket) {
-    if (!isAuthenticated) {
-      const redirect = request.nextUrl.clone();
-      redirect.pathname = MEMBER_LOGIN;
-      redirect.searchParams.set("next", pathname);
-      return NextResponse.redirect(redirect);
-    }
-    if (isAdmin) {
-      const redirect = request.nextUrl.clone();
-      redirect.pathname = `${ADMIN_PREFIX}/`;
+      redirect.pathname = MEMBER_DASHBOARD;
       return NextResponse.redirect(redirect);
     }
     return NextResponse.next();

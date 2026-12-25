@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { EVENT } from "@/lib/config";
 import { getAuthContext } from "@/lib/data/auth";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: { default: `${EVENT.club} ${EVENT.name}`, template: `%s | ${EVENT.club} ${EVENT.name}` },
   description: EVENT.description,

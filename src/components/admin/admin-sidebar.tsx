@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, LogOut, Menu, ShieldAlert, X } from "lucide-react";
+import { LogOut, Menu, ShieldAlert, X } from "lucide-react";
 import { ADMIN_LINKS, EVENT } from "@/lib/config";
 import { logoutAction } from "@/lib/actions/auth";
 
@@ -56,8 +56,8 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
         </nav>
 
         <div className="space-y-2 border-t border-ink-700/80 p-4">
-          <Link href="/" className="btn-secondary w-full !py-2 text-xs">
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to site
+          <Link href="/admin/dashboard" className="btn-secondary w-full !py-2 text-xs">
+            Dashboard
           </Link>
           <form action={logoutAction}>
             <button type="submit" className="btn-danger w-full !py-2 text-xs">

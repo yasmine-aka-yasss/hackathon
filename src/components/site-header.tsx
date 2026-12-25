@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LogOut, Menu, Shield, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
 import { EVENT } from "@/lib/config";
 import { logoutAction } from "@/lib/actions/auth";
 import type { Role } from "@/lib/types";
@@ -81,12 +81,6 @@ export function SiteHeader({ user }: SiteHeaderProps) {
               <Link href="/register" className="btn-secondary !px-4 !py-2 text-xs border border-ink-700 hover:bg-ink-800">
                 Register
               </Link>
-              <Link
-                href="/admin/login"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-crimson-800 bg-crimson-950/60 px-3 py-1.5 text-xs font-semibold text-crimson-300 hover:bg-crimson-900/50"
-              >
-                <Shield className="h-3.5 w-3.5" /> Admin
-              </Link>
             </>
           )}
         </div>
@@ -132,12 +126,6 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                     className="btn-secondary w-full text-xs border border-ink-700 hover:bg-ink-800" onClick={() => setMenuOpen(false)}
                   >
                     Register
-                  </Link>
-                  <Link
-                    href="/admin/login"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-crimson-800 bg-crimson-950/60 px-3 py-1.5 text-xs font-semibold text-crimson-300 hover:bg-crimson-900/50 w-full" onClick={() => setMenuOpen(false)}
-                  >
-                    <Shield className="h-3.5 w-3.5" /> Admin sign in
                   </Link>
                 </>
               )}

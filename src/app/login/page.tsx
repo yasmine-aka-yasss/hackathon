@@ -6,7 +6,7 @@ import { getSupabaseConfig, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supaba
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Sign in" };
+export const metadata = { title: "Member sign in" };
 
 export default async function LoginPage({
   searchParams,
@@ -26,9 +26,9 @@ export default async function LoginPage({
     <div className="mx-auto max-w-md py-6">
       <div className="mb-8 text-center">
         <span className="badge-crimson">CyberTrace Hackathon</span>
-        <h1 className="page-title mt-4">Welcome back</h1>
+        <h1 className="page-title mt-4">Member sign in</h1>
         <p className="page-subtitle mx-auto">
-          Sign in to manage your team, ticket, project and submission. Team leaders and members sign in here.
+          Team leaders and members sign in here to manage your team, ticket, project and submission.
         </p>
       </div>
 
@@ -41,13 +41,6 @@ export default async function LoginPage({
               <Alert>{SUPABASE_NOT_CONFIGURED_MESSAGE}</Alert>
             </div>
           )}
-          {error === "admin_only" && (
-            <div className="mb-4">
-              <Alert title="Administrator account">
-                This account is an administrator. Use the administrator sign-in page instead.
-              </Alert>
-            </div>
-          )}
           <LoginForm next={next} />
           <p className="text-center text-xs text-ash-400">
             New team leader?{" "}
@@ -57,12 +50,6 @@ export default async function LoginPage({
           </p>
           <p className="text-center text-[11px] text-ash-400/80">
             Team members: you cannot self-register — your leader adds you by email, then you can sign in here.
-          </p>
-          <p className="text-center text-xs text-ash-400 mt-4">
-            Event administrator?{" "}
-            <a href="/admin/login" className="font-semibold text-crimson-300 hover:text-crimson-400">
-              Administrator sign in
-            </a>
           </p>
         </div>
       )}

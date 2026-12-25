@@ -42,6 +42,7 @@ export async function createTeamAction(_prev: ActionState, formData: FormData): 
   if (error) return friendlyActionState(error);
 
   revalidatePath("/register");
+  revalidatePath("/member/dashboard");
   revalidatePath("/ticket");
   return { ok: true, message: `Team "${(data as Team).name}" created. Your QR ticket is ready.` };
 }
@@ -69,6 +70,7 @@ export async function inviteMemberAction(_prev: ActionState, formData: FormData)
   if (error) return friendlyActionState(error);
 
   revalidatePath("/register");
+  revalidatePath("/member/dashboard");
   revalidatePath("/ticket");
   return { ok: true, message: `Invitation sent to ${parsed.data.email}.` };
 }
@@ -86,6 +88,7 @@ export async function removeMemberAction(formData: FormData): Promise<ActionResu
   if (error) return friendlyActionState(error);
 
   revalidatePath("/register");
+  revalidatePath("/member/dashboard");
   revalidatePath("/ticket");
   return { ok: true, data: undefined };
 }
@@ -99,6 +102,7 @@ export async function cancelInvitationAction(formData: FormData): Promise<Action
   if (error) return friendlyActionState(error);
 
   revalidatePath("/register");
+  revalidatePath("/member/dashboard");
   return { ok: true, data: undefined };
 }
 
