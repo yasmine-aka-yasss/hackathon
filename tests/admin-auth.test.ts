@@ -27,7 +27,15 @@ vi.mock("@/lib/supabase/config", () => ({
 }));
 
 vi.mock("@/lib/supabase/admin", () => ({
-  getSupabaseAdmin: vi.fn(() => ({})),
+  getSupabaseAdmin: vi.fn(() => ({
+    from: () => ({
+      select: () => ({
+        eq: () => ({
+          maybeSingle: () => ({ data: null }),
+        }),
+      }),
+    }),
+  })),
 }));
 
 vi.mock("@/lib/data/auth", () => ({

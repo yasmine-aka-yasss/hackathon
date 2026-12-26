@@ -89,6 +89,14 @@ export interface Announcement {
   created_at: string;
 }
 
+export interface EmailBlacklistEntry {
+  id: string;
+  email: string;
+  reason: string;
+  created_at: string;
+  created_by: string | null;
+}
+
 export interface ScheduleItem {
   id: string;
   title: string;

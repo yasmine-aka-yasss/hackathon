@@ -38,6 +38,11 @@ const RULES: Rule[] = [
     hint: "Wait a few minutes before trying again.",
   },
   {
+    match: /email_blacklist|blacklist|blocked from signing|blocked from registering/i,
+    message: "This email address has been blocked by an administrator.",
+    hint: "Contact the CyberTrace organizers if you believe this is a mistake.",
+  },
+  {
     match: /admins cannot create teams/i,
     message: "Admin accounts can't create or join a team.",
     hint: "Sign in with a separate team-leader account to register a team.",

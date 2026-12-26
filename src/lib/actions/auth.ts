@@ -48,6 +48,16 @@ function isValidNext(rawNext: unknown): boolean {
   );
 }
 
+/** Returns true if the normalized email is on the admin email blacklist. */
+async function isEmailBlacklisted(admin: ReturnType<typeof getSupabaseAdmin>, email: string): Promise<boolean> {
+  const { data } = await admin
+    .from("email_blacklist")
+    .select("id")
+    .eq("email", email.toLowerCase().trim())
+    .maybeSingle();
+  return Boolean(data);
+}
+
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   if (formData.get("adminOnly")) {
     return {
@@ -79,6 +89,17 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   const profile = await getProfile(data.user.id);
   if (profile?.role === "admin") {
     redirect("/admin");
+  }
+
+  // Block sign-in if the email is blacklisted.
+  const admin = getSupabaseAdmin();
+  if (await isEmailBlacklisted(admin, email.data)) {
+    await supabase.auth.signOut();
+    return {
+      ok: false,
+      error: "This email address has been blocked from signing in.",
+      hint: "Contact the CyberTrace organizers if you believe this is a mistake.",
+    };
   }
 
   const rawNext = formData.get("next");
@@ -220,6 +241,15 @@ export async function signupAction(
         hint: "Your leader declares your email when creating the team; then you can sign up and join the team automatically.",
       };
     }
+  }
+
+  // Block signup if the email is blacklisted.
+  if (await isEmailBlacklisted(admin, normalized)) {
+    return {
+      ok: false,
+      error: "This email address has been blocked from registering.",
+      hint: "Contact the CyberTrace organizers if you believe this is a mistake.",
+    };
   }
 
   const { data, error } = await supabase.auth.signUp({

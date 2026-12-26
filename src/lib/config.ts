@@ -57,4 +57,5 @@ export const ADMIN_LINKS = [
   { href: "/admin/schedule", label: "Schedule" },
   { href: "/admin/announcements", label: "Announcements" },
   { href: "/admin/qr", label: "QR Verification" },
+  { href: "/admin/blacklist", label: "Email Blacklist" },
 ] as const;

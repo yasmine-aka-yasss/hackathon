@@ -2,18 +2,20 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronUp, Crown, ExternalLink, RefreshCw, Trash2, UserMinus, UserPlus } from "lucide-react";
+import { ChevronDown, ChevronUp, Crown, ExternalLink, RefreshCw, Trash2, UserMinus, UserPlus, Ban } from "lucide-react";
 import { setTeamStatusAction } from "@/lib/actions/teams";
 import { regenerateQrTokenAction } from "@/lib/actions/qr";
 import {
   adminAddMemberAction,
   adminRemoveMemberAction,
   adminDeleteTeamAction,
+  addToBlacklistAction,
 } from "@/lib/actions/admin";
 import { EVENT } from "@/lib/config";
 import type { AdminTeamRow } from "@/lib/data/teams";
 import type { TeamStatus } from "@/lib/types";
 import { Alert, EmptyState } from "@/components/state-cards";
+import { IDLE_STATE } from "@/lib/actions/types";
 
 export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -154,20 +156,42 @@ export function TeamsManager({ rows }: { rows: AdminTeamRow[] }) {
                         <p className="truncate text-sm mono text-ash-400">{m.email}</p>
                       </div>
                       {!m.is_leader && (
-                        <button
-                          type="button"
-                          disabled={pending || members.length <= EVENT.minTeamSize}
-                          onClick={() => {
-                            const fd = new FormData();
-                            fd.set("teamId", team.id);
-                            fd.set("profileId", m.id);
-                            run(() => adminRemoveMemberAction(fd), `Removed ${m.full_name} from the team.`);
-                          }}
-                          className="btn-danger !px-2.5 !py-1 text-ui"
-                          title={members.length <= EVENT.minTeamSize ? "Minimum 2 members" : "Remove member"}
-                        >
-                          <UserMinus className="h-3.5 w-3.5" />
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={pending || members.length <= EVENT.minTeamSize}
+                            onClick={() => {
+                              const fd = new FormData();
+                              fd.set("teamId", team.id);
+                              fd.set("profileId", m.id);
+                              run(() => adminRemoveMemberAction(fd), `Removed ${m.full_name} from the team.`);
+                            }}
+                            className="btn-danger !px-2.5 !py-1 text-ui"
+                            title={members.length <= EVENT.minTeamSize ? "Minimum 2 members" : "Remove member"}
+                          >
+                            <UserMinus className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={pending}
+                            onClick={() => {
+                              if (!confirm(`Block ${m.full_name} (${m.email})? They will be removed from the team and unable to sign in or register again.`)) return;
+                              const fd = new FormData();
+                              fd.set("email", m.email);
+                              fd.set("reason", "Blocked by administrator from teams management.");
+                              run(() => addToBlacklistAction(IDLE_STATE, fd), `Blocked ${m.full_name}.`);
+                              // Also remove from team
+                              const removeFd = new FormData();
+                              removeFd.set("teamId", team.id);
+                              removeFd.set("profileId", m.id);
+                              run(() => adminRemoveMemberAction(removeFd), `Removed ${m.full_name} from the team.`);
+                            }}
+                            className="btn-danger !px-2.5 !py-1 text-ui"
+                            title="Block member (add to blacklist)"
+                          >
+                            <Ban className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       )}
                     </li>
                   ))}

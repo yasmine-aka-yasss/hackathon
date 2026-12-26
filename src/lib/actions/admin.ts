@@ -8,6 +8,7 @@ import { fromTunisInputValue } from "@/lib/time";
 import { getAuthContext, type ActionResult } from "@/lib/data/auth";
 import { canManageEventContent, EMAIL_SCHEMA } from "@/lib/rules";
 import type { ActionState } from "./types";
+import { EmailBlacklistEntry } from "@/lib/types";
 import { friendlyActionState } from "./types";
 
 async function assertAdmin(): Promise<ActionResult<undefined>> {
@@ -293,4 +294,54 @@ export async function adminDeleteTeamAction(formData: FormData): Promise<ActionR
   return callAdminRpc("admin_delete_team", {
     p_team_id: String(formData.get("teamId") ?? ""),
   });
+}
+
+const blacklistEmailSchema = z.object({
+  email: EMAIL_SCHEMA,
+  reason: z.string().trim().max(500).default(""),
+});
+
+export async function listBlacklistAction(): Promise<ActionResult<EmailBlacklistEntry[]>> {
+  const guard = await assertAdmin();
+  if (!guard.ok) return { ok: false, error: guard.error };
+  const admin = getSupabaseAdmin();
+  const { data, error } = await admin
+    .from("email_blacklist")
+    .select("id, email, reason, created_at, created_by")
+    .order("created_at", { ascending: false });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: (data as unknown as EmailBlacklistEntry[]) ?? [] };
+}
+
+export async function addToBlacklistAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const guard = await assertAdmin();
+  if (!guard.ok) return guard;
+  const parsed = blacklistEmailSchema.safeParse({
+    email: formData.get("email"),
+    reason: formData.get("reason"),
+  });
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid email." };
+
+  const ctx = await getAuthContext();
+  const admin = getSupabaseAdmin();
+  const { error } = await admin.from("email_blacklist").insert({
+    email: parsed.data.email,
+    reason: parsed.data.reason,
+    created_by: ctx?.userId ?? null,
+  });
+  if (error) return friendlyActionState(error);
+  revalidatePath("/admin/blacklist");
+  return { ok: true, message: "Email added to blacklist." };
+}
+
+export async function removeFromBlacklistAction(formData: FormData): Promise<ActionResult<undefined>> {
+  const guard = await assertAdmin();
+  if (!guard.ok) return guard;
+  const { error } = await getSupabaseAdmin()
+    .from("email_blacklist")
+    .delete()
+    .eq("id", String(formData.get("id") ?? ""));
+  if (error) return friendlyActionState(error);
+  revalidatePath("/admin/blacklist");
+  return { ok: true, data: undefined };
 }

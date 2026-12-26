@@ -20,9 +20,14 @@ const profilesSelectMock = vi.hoisted(() => vi.fn());
 const profilesEqMock = vi.hoisted(() => vi.fn());
 const profilesMaybeSingleMock = vi.hoisted(() => vi.fn());
 
+const blacklistSelectMock = vi.hoisted(() => vi.fn());
+const blacklistEqMock = vi.hoisted(() => vi.fn());
+const blacklistMaybeSingleMock = vi.hoisted(() => vi.fn());
+
 const fromMock = vi.hoisted(() => vi.fn((table: string) => {
   if (table === "invitations") return { select: invitationsSelectMock };
   if (table === "profiles") return { select: profilesSelectMock };
+  if (table === "email_blacklist") return { select: blacklistSelectMock };
   return { select: vi.fn() };
 }));
 const adminMock = { from: fromMock };
@@ -43,6 +48,7 @@ beforeEach(() => {
   fromMock.mockImplementation((table: string) => {
     if (table === "invitations") return { select: invitationsSelectMock };
     if (table === "profiles") return { select: profilesSelectMock };
+    if (table === "email_blacklist") return { select: blacklistSelectMock };
     return { select: vi.fn() };
   });
 
@@ -69,6 +75,13 @@ beforeEach(() => {
   profilesEqMock.mockReturnValue({
     maybeSingle: profilesMaybeSingleMock,
   });
+  blacklistSelectMock.mockReturnValue({
+    eq: blacklistEqMock,
+  });
+  blacklistEqMock.mockReturnValue({
+    maybeSingle: blacklistMaybeSingleMock,
+  });
+  blacklistMaybeSingleMock.mockResolvedValue({ data: null, error: null });
 });
 
 function formData(overrides: Record<string, string> = {}): FormData {
