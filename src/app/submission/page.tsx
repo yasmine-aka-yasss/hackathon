@@ -36,7 +36,7 @@ export default async function SubmissionPage() {
       <EmptyState
         title="No team found"
         description="Only registered teams can submit a project. Create your team first."
-        action={{ href: "/register/choice", label: "Create your team" }}
+        action={{ href: "/register", label: "Create your team" }}
       />
     );
   }

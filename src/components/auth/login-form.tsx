@@ -41,10 +41,10 @@ export function LoginForm({ next }: { next?: string }) {
       </div>
       <SubmitButton />
       <p className="text-center text-sm text-ash-400">
-        New team leader? <Link href="/register/choice" className="font-bold text-crimson-300 hover:text-crimson-400 transition-colors duration-200">Create your account & team</Link>
+        New team leader? <Link href="/register" className="font-bold text-crimson-300 hover:text-crimson-400 transition-colors duration-200">Create your account &amp; team</Link>
       </p>
       <p className="text-center text-sm text-ash-400/80">
-        Team members: you cannot self-register — your leader adds you by email, then you can sign in here.
+        Team members: your leader must invite your email first, then you can sign up and join the team automatically.
       </p>
     </form>
   );

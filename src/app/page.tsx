@@ -65,11 +65,11 @@ export default async function HomePage() {
               <span className="font-mono text-xs text-ash-400">v2.5 // ONLINE</span>
             </div>
 
-            <h1 className="hero-title text-[clamp(2.5rem,8vw,4.5rem)]">
-              <span>SYSTEM</span>
-              <span>FAILURE</span>
-              <span>IS ART</span>
-            </h1>
+             <h1 className="hero-title text-[clamp(2.5rem,8vw,4.5rem)]">
+               <span>HACK</span>
+               <span>THE</span>
+               <span>SYSTEM</span>
+             </h1>
 
             <p className="mt-4 font-body text-lg text-crimson-300 sm:text-xl">{EVENT.tagline}</p>
             <p className="mt-4 max-w-xl font-body text-sm leading-relaxed text-ash-300 sm:text-base">
@@ -78,7 +78,7 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/register/choice" className="btn-sys btn-sys-primary !px-5 !py-3 text-sm">
+              <Link href="/register" className="btn-sys btn-sys-primary !px-5 !py-3 text-sm">
                 REGISTER YOUR TEAM <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/login" className="btn-sys !px-5 !py-3 text-sm">
@@ -167,7 +167,7 @@ export default async function HomePage() {
             {/* Register — full-width banner */}
             <div className="md:col-span-12">
               <Link
-                href="/register/choice"
+                href="/register"
                 className="surface-elevated group flex h-full flex-col justify-between gap-4 p-5 transition-colors duration-200 hover:border-crimson-500/70 sm:p-6 md:flex-row md:items-center"
               >
                 <div className="flex items-start gap-4">

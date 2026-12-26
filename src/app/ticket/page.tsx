@@ -28,7 +28,7 @@ export default async function TicketPage() {
       <EmptyState
         title="No ticket yet"
         description="Create your team during registration and your QR ticket will be generated automatically."
-        action={{ href: "/register/choice", label: "Create your team" }}
+        action={{ href: "/register", label: "Create your team" }}
       />
     );
   }

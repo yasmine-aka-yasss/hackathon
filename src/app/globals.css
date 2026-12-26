@@ -518,9 +518,11 @@ button:not(.pixel),
   display: block;
 }
 
-/* Full-bleed desktop wallpaper: dithered crimson/ink field + CRT vignette */
+/* Full-bleed desktop wallpaper: dithered crimson/ink field + CRT vignette.
+   Kept transparent so the moving HauntedBackground canvas shows through on
+   ticket / project / submission pages; window chrome stays opaque for readability. */
 .wallpaper {
-  background-color: var(--color-ink-950);
+  background-color: transparent;
   background-image:
     radial-gradient(ellipse 70% 45% at 50% -10%, rgba(185, 28, 28, 0.28), transparent 70%),
     radial-gradient(ellipse 40% 30% at 100% 100%, rgba(139, 18, 26, 0.22), transparent 70%),

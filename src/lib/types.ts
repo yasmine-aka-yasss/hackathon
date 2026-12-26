@@ -7,6 +7,7 @@ export interface Profile {
   id: string;
   email: string;
   full_name: string;
+  username?: string;
   role: Role;
   team_id: string | null;
   created_at: string;

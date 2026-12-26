@@ -129,7 +129,8 @@ describe("dedicated admin authentication", () => {
     const target = await redirectTarget(() =>
       loginAction({ ok: false }, form({ email: "member@example.com", password: "strong-password", next: "/admin/teams" })),
     );
-    expect(target).toBe("/member/dashboard");
+    // Members without a team land on the registration page.
+    expect(target).toBe("/register");
   });
 
   it("redirects an admin signing in through the member form to /admin", async () => {
@@ -179,7 +180,9 @@ describe("proxy protection of /admin/*", () => {
 
   it("keeps admins out of member-only pages and member login", async () => {
     currentRole = "admin";
-    for (const path of ["/member/dashboard", "/login", "/register/choice", "/submission"]) {
+    // /register is now the public sign-up form (accessible to everyone);
+    // /register/choice simply redirects there.
+    for (const path of ["/member/dashboard", "/login", "/submission"]) {
       const res = await proxy(request(path));
       expect(res.status).toBe(307);
       expect(res.headers.get("location")).toBe("http://localhost:3000/admin");

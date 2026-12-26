@@ -8,10 +8,11 @@ const ADMIN_HOME = ADMIN_PREFIX;
 const ADMIN_LOGIN = `${ADMIN_PREFIX}/login`;
 const MEMBER_LOGIN = "/login";
 const MEMBER_DASHBOARD = "/member/dashboard";
-// Member-only routes that admins must not access.
-const MEMBER_ROUTES = ["/register", "/member/dashboard", "/ticket", "/project", "/submission"];
+// Member-only routes that admins must not access. /register is the public
+// sign-up form and stays open to unauthenticated visitors.
+const MEMBER_ROUTES = ["/member/dashboard", "/ticket", "/project", "/submission", "/register/create/team"];
 // Public pages accessible without authentication.
-const PUBLIC_ROUTES = ["/", "/schedule", "/about"];
+const PUBLIC_ROUTES = ["/", "/schedule", "/about", "/auth/confirm"];
 
 /** Role of the authenticated user, fetched from profiles. */
 async function getUserRole(supabase: SupabaseClient): Promise<"admin" | "leader" | "member" | null> {

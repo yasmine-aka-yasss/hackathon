@@ -18,7 +18,7 @@
 | --- | --- |
 | Admin | Full control: teams, members, submissions, topic publish/hide, reveal date, deadline, requirements, criteria, schedule, announcements, QR generation & verification |
 | Team Leader | Signs up, creates **one** team, invites/removes members by email, submits/updates the project until deadline, views ticket |
-| Team Member | Added by leader invitation by email; **cannot self-register into a team**. Views team, ticket, project, schedule, submission |
+| Team Member | Added by leader invitation by email; **signs up with the invited email** and joins that team automatically; views team, ticket, project, schedule, submission |
 
 ## Non-negotiable rules (enforced in DB + server)
 1. Each team has exactly one leader (`teams.leader_id UNIQUE` + `profiles.role = 'leader'`), a unique ID, unique human code and unique cryptographically random QR token (32 random bytes).
@@ -29,6 +29,7 @@
 6. Only admins can change topic, schedule, grading criteria, requirements, announcements and event settings (RLS + server role checks).
 7. QR links contain random, hard-to-guess tokens (`gen_random_bytes(32)` hex, 64 chars).
 8. Team size 2–5: enforced at team creation, invitations, member removal and submission; DB trigger caps at 5.
+9. Members may sign up ONLY if their email has a pending, unexpired invitation (checked server-side before account creation). A leader-to-be with a pending invitation is told to choose "Team member" instead. Email confirmation works both ON and OFF; `emailRedirectTo` points to `/auth/confirm` which completes verification server-side.
 
 ## Build plan (in order)
 1. **Phase 1 — Authentication & teams:** schema/migrations, Supabase clients, auth flows, leader signup, team creation, invitations, member management, role guards.

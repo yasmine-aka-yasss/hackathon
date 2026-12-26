@@ -46,6 +46,7 @@ supabase/migrations/20260101000001_rls_and_storage.sql
 supabase/migrations/20260101000002_seed_event.sql
 supabase/migrations/20260101000003_admin_rpcs.sql
 supabase/migrations/20260101000004_service_role_grants.sql
+supabase/migrations/20260101000005_add_username.sql
 ```
 
 > If you already applied migrations 0000–0003 and get "permission denied for table …" errors, run only `20260101000004_service_role_grants.sql` in the SQL Editor. Newer Supabase projects do not always grant `service_role` access to tables created in the SQL Editor.
@@ -112,13 +113,13 @@ npm run build       # Production build
 | Never send the topic before reveal | `event_settings` SELECT revoked from `anon`/`authenticated`; clients read sanitized `public_project_settings` view; `getProjectBrief()` returns a redacted object unless `topic_published AND now() >= reveal_at` |
 | Only admins can change topic, schedule, criteria, requirements, announcements | RLS `is_admin()` policies + server action role guards |
 | Unguessable QR tokens | 32 cryptographically random bytes (`gen_random_bytes(32)`, 64 hex chars) generated in Postgres; URLs use `/ticket/[token]` |
-| Members cannot self-register into a team | No join RPC; leader/admin invitation by email + `on_auth_user_created` trigger links only matching pending invitations |
+| Members cannot self-register into a team | Members sign up only with an invited, unexpired email (checked server-side); `on_auth_user_created` trigger links only matching pending invitations |
 
 ## Roles
 
 - **Admin** — full control from `/admin`.
 - **Team Leader** — signs up, creates one team, invites/removes members by email, submits and edits the project until the deadline, views the QR ticket.
-- **Team Member** — added by the leader's email invitation; views team, ticket, project, schedule and submission; cannot self-register or manage members.
+- **Team Member** — added by the leader's email invitation; signs up with the invited email and is linked to the team automatically; views team, ticket, project, schedule and submission; cannot self-register without an invitation.
 
 ## Deployment (Vercel + Supabase)
 

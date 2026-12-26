@@ -64,12 +64,13 @@ export default async function LoginPage({
                       <div className="mt-5 space-y-2 border-t-2 border-ink-700 pt-4 font-mono text-xs">
                         <p className="text-ash-400">
                           New team leader?{" "}
-                          <Link href="/register/choice" className="font-bold text-crimson-300 hover:text-crimson-400">
+                          <Link href="/register" className="font-bold text-crimson-300 hover:text-crimson-400">
                             Create your account &amp; team
                           </Link>
                         </p>
                         <p className="text-ash-500">
-                          Team members: you cannot self-register — your leader adds you by email, then you sign in here.
+                          Team members: your leader must invite your email first, then you can sign up and join the team
+                          automatically.
                         </p>
                       </div>
                     </>

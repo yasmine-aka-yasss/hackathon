@@ -3,11 +3,50 @@
 import { redirect } from "next/navigation";
 import { getSupabaseServer } from "@/lib/supabase/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
-import { SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/config";
-import { EMAIL_SCHEMA, FULL_NAME_SCHEMA, PASSWORD_SCHEMA } from "@/lib/rules";
+import { getSupabaseConfig, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/config";
+import { EMAIL_SCHEMA, PASSWORD_SCHEMA, USERNAME_SCHEMA } from "@/lib/rules";
 import { getProfile } from "@/lib/data/auth";
 import type { ActionState } from "./types";
 import { friendlyActionState } from "./types";
+
+const SITE_URL = getSupabaseConfig().url?.replace(/\/$/, "") ?? "";
+
+interface PendingInvitationRow {
+  id: string;
+  team_id: string;
+  email: string;
+  status: string;
+  expires_at: string;
+  teams: { name: string | null; team_code: string | null } | null;
+}
+
+/** Pending, unexpired invitation row for an email, or null. Server-only check. */
+async function getPendingInvitation(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  email: string,
+): Promise<PendingInvitationRow | null> {
+  const { data, error } = await admin
+    .from("invitations")
+    .select("id, team_id, email, status, expires_at, teams(name, team_code, leader_id)")
+    .eq("email", email)
+    .eq("status", "pending")
+    .gt("expires_at", new Date().toISOString())
+    .order("created_at", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) return null;
+  return (data as PendingInvitationRow | null) ?? null;
+}
+
+function isValidNext(rawNext: unknown): boolean {
+  return (
+    typeof rawNext === "string" &&
+    rawNext.startsWith("/") &&
+    !rawNext.startsWith("//") &&
+    !rawNext.startsWith("/admin")
+  );
+}
 
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   if (formData.get("adminOnly")) {
@@ -43,15 +82,17 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   }
 
   const rawNext = formData.get("next");
-  if (
-    typeof rawNext === "string" &&
-    rawNext.startsWith("/") &&
-    !rawNext.startsWith("//") &&
-    !rawNext.startsWith("/admin")
-  ) {
-    redirect(rawNext);
+  let next: string;
+  if (isValidNext(rawNext)) {
+    next = rawNext as string;
+  } else if (!profile) {
+    next = "/register";
+  } else if (profile.role === "leader") {
+    next = profile.team_id ? "/register" : "/register/create/team";
+  } else {
+    next = profile.team_id ? "/member/dashboard" : "/register";
   }
-  redirect("/member/dashboard");
+  redirect(next);
 }
 
 /** Dedicated admin authentication: verifies the DB role before accepting the session. */
@@ -88,7 +129,7 @@ export async function adminLoginAction(_prev: ActionState, formData: FormData): 
   redirect("/admin");
 }
 
-export async function signupLeaderAction(
+export async function signupAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
@@ -96,8 +137,9 @@ export async function signupLeaderAction(
   if (!supabase) return { ok: false, error: SUPABASE_NOT_CONFIGURED_MESSAGE };
 
   const email = EMAIL_SCHEMA.safeParse(formData.get("email"));
-  const fullName = FULL_NAME_SCHEMA.safeParse(formData.get("fullName"));
+  const username = USERNAME_SCHEMA.safeParse(formData.get("username"));
   const password = PASSWORD_SCHEMA.safeParse(formData.get("password"));
+  const role = String(formData.get("role") ?? "");
 
   if (!email.success) {
     return {
@@ -106,8 +148,12 @@ export async function signupLeaderAction(
       hint: "Your teammates will be invited using the exact email they sign in with.",
     };
   }
-  if (!fullName.success) {
-    return { ok: false, error: "Enter your full name (2–100 characters)." };
+  if (!username.success) {
+    return {
+      ok: false,
+      error: username.error.issues[0]?.message ?? "Invalid username.",
+      hint: "3–30 characters: letters, numbers and underscores only.",
+    };
   }
   if (!password.success) {
     return {
@@ -116,33 +162,123 @@ export async function signupLeaderAction(
       hint: "Use at least 8 characters so your account stays secure.",
     };
   }
+  if (role !== "leader" && role !== "member") {
+    return { ok: false, error: "Choose Team leader or Team member." };
+  }
+
+  const normalized = email.data.toLowerCase().trim();
+  const usernameValue = username.data.toLowerCase().trim();
+  const admin = getSupabaseAdmin();
+
+  // Each email belongs to at most one account.
+  const { data: existingProfile } = await admin
+    .from("profiles")
+    .select("id")
+    .eq("email", normalized)
+    .maybeSingle();
+  if (existingProfile) {
+    return {
+      ok: false,
+      error: "This email is already associated with an account.",
+      hint: "Sign in at /login instead. If you forgot your password, ask an organizer to reset it.",
+    };
+  }
+
+  // Username must be unique, ignoring case.
+  const { data: existingUsername } = await admin
+    .from("profiles")
+    .select("id")
+    .eq("username", usernameValue)
+    .maybeSingle();
+  if (existingUsername) {
+    return {
+      ok: false,
+      error: "This username is already taken.",
+      hint: "Choose another username.",
+    };
+  }
+
+  // Pending, unexpired invitation for this email (if any).
+  const invitation = await getPendingInvitation(admin, normalized);
+
+  if (role === "leader") {
+    // A leader-to-be with a pending invitation must sign up as a member
+    // instead, otherwise the signup trigger silently makes them a member.
+    if (invitation) {
+      return {
+        ok: false,
+        error: "This email was invited to join a team.",
+        hint: "Choose 'Team member' to sign up with your invitation, or ask your team leader to revoke the invitation if you want to lead your own team.",
+      };
+    }
+  } else {
+    // Members may only sign up with an invited, unexpired email.
+    if (!invitation) {
+      return {
+        ok: false,
+        error: "Ask your team leader to invite this email first.",
+        hint: "Your leader declares your email when creating the team; then you can sign up and join the team automatically.",
+      };
+    }
+  }
 
   const { data, error } = await supabase.auth.signUp({
-    email: email.data,
+    email: normalized,
     password: password.data,
-    options: { data: { full_name: fullName.data } },
+    options: {
+      data: { username: usernameValue, full_name: usernameValue, role },
+      emailRedirectTo: SITE_URL ? `${SITE_URL}/auth/confirm` : undefined,
+    },
   });
   if (error) return friendlyActionState(error);
 
   if (!data.session || !data.user) {
     return {
       ok: true,
-      message: "Account created. Check your inbox to confirm your email address, then sign in to create your team.",
+      message: "Account created. Check your inbox to confirm your email address, then sign in.",
       hint: "Don't see it? Check your spam folder. Email confirmation is required before your first sign-in.",
     };
   }
 
-  // If the email had a pending member invitation, the DB trigger already linked them.
+  // Email confirmation is off: the session exists and the trigger linked the profile.
   const profile = await getProfile(data.user.id);
   const rawNext = formData.get("next");
-  const next =
-    typeof rawNext === "string" && rawNext.startsWith("/") && !rawNext.startsWith("//")
-      ? rawNext
-      : "/register";
-  if (profile?.team_id) {
-    redirect(next);
+  let next: string;
+  if (isValidNext(rawNext)) {
+    next = rawNext as string;
+  } else if (profile?.team_id) {
+    next = profile.role === "leader" ? "/register" : "/member/dashboard";
+  } else {
+    next = "/register/create/team";
   }
   redirect(next);
+}
+
+export async function resendVerificationAction(formData: FormData): Promise<ActionState> {
+  const supabase = await getSupabaseServer();
+  if (!supabase) return { ok: false, error: SUPABASE_NOT_CONFIGURED_MESSAGE };
+
+  const email = EMAIL_SCHEMA.safeParse(formData.get("email"));
+  if (!email.success) {
+    return { ok: false, error: "Enter a valid email address." };
+  }
+
+  const { error } = await supabase.auth.resend({
+    email: email.data,
+    type: "signup",
+    options: { emailRedirectTo: SITE_URL ? `${SITE_URL}/auth/confirm` : undefined },
+  });
+  if (error) {
+    // Log server-side only, never passwords or tokens.
+    console.error("Verification resend failed:", error.message);
+    return friendlyActionState(error);
+  }
+
+  return {
+    ok: true,
+    message: "Verification email resent. Check your inbox.",
+    hint: "If it doesn't arrive, check your spam folder or try again in a few minutes.",
+  };
 }
 
 export async function logoutAction(): Promise<void> {
@@ -191,19 +327,7 @@ export async function checkInvitationAction(
   }
 
   const admin = getSupabaseAdmin();
-  const { data: invitation, error } = await admin
-    .from("invitations")
-    .select("id, team_id, email, status, expires_at, teams(name, team_code, leader_id)")
-    .eq("email", normalized)
-    .eq("status", "pending")
-    .gt("expires_at", new Date().toISOString())
-    .order("created_at", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-
-  if (error) {
-    return { ok: false, error: "Could not verify your invitation. Please try again." };
-  }
+  const invitation = await getPendingInvitation(admin, normalized);
 
   if (!invitation) {
     return {
@@ -213,8 +337,7 @@ export async function checkInvitationAction(
     };
   }
 
-  const team = (invitation as unknown as { teams: { name: string | null; team_code: string | null } | null })
-    .teams;
+  const team = invitation.teams;
   return {
     ok: true,
     data: {

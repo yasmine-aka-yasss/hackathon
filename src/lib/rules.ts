@@ -14,7 +14,12 @@ export const LINK_URL_SCHEMA = z.url().refine(
 export const QR_TOKEN_SCHEMA = z.string().regex(/^[a-f0-9]{64}$/, "Invalid QR token");
 
 export const TEAM_NAME_SCHEMA = z.string().trim().min(2).max(60);
-export const FULL_NAME_SCHEMA = z.string().trim().min(2).max(100);
+export const USERNAME_SCHEMA = z
+  .string()
+  .trim()
+  .min(3, "Username must be at least 3 characters.")
+  .max(30, "Username must be at most 30 characters.")
+  .regex(/^[A-Za-z0-9_]+$/, "Usernames may only contain letters, numbers and underscores.");
 export const PASSWORD_SCHEMA = z.string().min(8, "Use at least 8 characters");
 
 export const createTeamSchema = z.object({
