@@ -3,20 +3,13 @@ import {
   Activity,
   ArrowRight,
   Calendar,
-  CheckCircle2,
   Clock,
-  Cpu,
   Megaphone,
   Pin,
-  Terminal,
-  Ticket,
-  Trophy,
-  Users,
 } from "lucide-react";
 import { Countdown } from "@/components/countdown";
 import { Alert, EmptyState, ErrorState } from "@/components/state-cards";
 import { SysWindow } from "@/components/os/window";
-import { PixelLabel } from "@/components/os/pixel-label";
 import { TerminalBlock } from "@/components/os/terminal-block";
 import { EVENT } from "@/lib/config";
 import { getAnnouncements } from "@/lib/data/content";
@@ -24,21 +17,6 @@ import { getPublicSettings } from "@/lib/data/settings";
 import { formatTunis, serverNow } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
-
-const REVEALED_ITEMS = [
-  "Challenge topic and objectives",
-  "Submission requirements and constraints",
-  "Grading criteria and weights",
-];
-
-const ICON_STRIP = [
-  { href: "/", label: "HOME", icon: Terminal },
-  { href: "/schedule", label: "SCHEDULE", icon: Calendar },
-  { href: "/about", label: "ABOUT", icon: Cpu },
-  { href: "/ticket", label: "TICKET", icon: Ticket },
-  { href: "/project", label: "PROJECT", icon: Trophy },
-  { href: "/submission", label: "SUBMIT", icon: ArrowRight },
-] as const;
 
 export default async function HomePage() {
   const now = serverNow();
@@ -146,157 +124,6 @@ export default async function HomePage() {
                 </div>
               </dl>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURES — asymmetric 12-col mosaic with full-width banner bands */}
-      <section className="border-b-2 border-ink-700 bg-transparent/40">
-        <div className="page-container py-10 lg:py-16">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <PixelLabel>{"// platform_features"}</PixelLabel>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                How the member platform works
-              </h2>
-            </div>
-            <Terminal className="h-6 w-6 text-crimson-700/70" aria-hidden="true" />
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
-            {/* Register — full-width banner */}
-            <div className="md:col-span-12">
-              <Link
-                href="/register"
-                className="surface-elevated group flex h-full flex-col justify-between gap-4 p-5 transition-colors duration-200 hover:border-crimson-500/70 sm:p-6 md:flex-row md:items-center"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-crimson-800 bg-crimson-950/60 text-crimson-400">
-                    <Users className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <div className="mb-1 flex items-center gap-3">
-                      <span className="font-mono text-xs text-ash-500">01</span>
-                      <h3 className="font-display text-lg font-extrabold text-white">Register your team</h3>
-                    </div>
-                    <p className="font-body text-sm leading-relaxed text-ash-300">
-                      Team leaders sign up and create one team of {EVENT.minTeamSize}–{EVENT.maxTeamSize} members.
-                      Invite teammates by email — they join automatically once they sign up with the invited address.
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-2 self-start border-2 border-ash-200/60 bg-ink-800 px-4 py-2 font-mono text-ui font-bold tracking-wider text-white uppercase md:self-auto">
-                  GET STARTED <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
-            </div>
-
-            {/* QR — 5 cols */}
-            <div className="md:col-span-5">
-              <div className="surface flex h-full flex-col p-5 transition-colors duration-200 hover:border-crimson-500/60 sm:p-6">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center border-2 border-ink-600 bg-crimson-950 text-crimson-400">
-                    <Ticket className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-xs text-ash-500">02</span>
-                </div>
-                <h3 className="font-display text-lg font-extrabold text-white">QR ticket</h3>
-                <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-ash-300">
-                  Every registered team receives a unique, cryptographically random QR ticket. Present it at
-                  check-in; staff scan it to verify attendance and view your roster.
-                </p>
-                <Link href="/ticket" className="btn-secondary mt-5 !py-2 text-ui">
-                  VIEW MY TICKET <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Project — 7 cols, with revealed list */}
-            <div className="md:col-span-7">
-              <div className="surface flex h-full flex-col p-5 transition-colors duration-200 hover:border-crimson-500/60 sm:p-6">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center border-2 border-ink-600 bg-crimson-950 text-crimson-400">
-                    <Trophy className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-xs text-ash-500">03</span>
-                </div>
-                <h3 className="font-display text-lg font-extrabold text-white">Project brief</h3>
-                <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-ash-300">
-                  The challenge topic, objectives, requirements and grading criteria are revealed at the scheduled
-                  time. Nothing is sent to your browser before the reveal.
-                </p>
-                <ul className="mt-4 space-y-1.5 border-t-2 border-ink-700 pt-3 font-mono text-sm">
-                  {REVEALED_ITEMS.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-ash-300">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-crimson-400" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink-700 pt-3">
-                  <span className="font-mono text-sm text-ash-400">
-                    REVEAL: <span className="font-bold text-white">{formatTunis(settings?.reveal_at)}</span>
-                  </span>
-                  <Link href="/project" className="btn-secondary !py-1.5 text-ui">
-                    OPEN BRIEF <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Submission — full-width split band */}
-            <div className="md:col-span-12">
-              <div className="surface grid h-full gap-4 p-5 transition-colors duration-200 hover:border-crimson-500/60 sm:p-6 lg:grid-cols-2">
-                <div className="border-2 border-ink-700 bg-transparent/60 p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center border-2 border-ink-600 bg-crimson-950 text-crimson-400">
-                      <Trophy className="h-4 w-4" />
-                    </span>
-                    <h3 className="font-display text-base font-extrabold text-white">One presentation</h3>
-                  </div>
-                  <p className="font-body text-sm leading-relaxed text-ash-300">
-                    Canva link, Google Slides link, or a PowerPoint upload. Exactly one presentation per team.
-                  </p>
-                </div>
-                <div className="border-2 border-ink-700 bg-transparent/60 p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center border-2 border-ink-600 bg-crimson-950 text-crimson-400">
-                      <Terminal className="h-4 w-4" />
-                    </span>
-                    <h3 className="font-display text-base font-extrabold text-white">One repository</h3>
-                  </div>
-                  <p className="font-body text-sm leading-relaxed text-ash-300">
-                    A public GitHub repository URL. Editable by the team leader until the server-enforced deadline.
-                  </p>
-                </div>
-                <div className="lg:col-span-2">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="font-mono text-sm text-ash-400">
-                      SUBMIT AFTER REVEAL ONLY · DEADLINE <span className="font-bold text-white">{formatTunis(settings?.deadline_at)}</span>
-                    </p>
-                    <Link href="/submission" className="btn-primary !py-2 text-ui">
-                      OPEN SUBMISSION <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Desktop icon strip */}
-          <div className="mt-10 flex flex-wrap justify-center gap-3 border-t-2 border-ink-700 pt-6">
-            {ICON_STRIP.map(({ href, label, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="desktop-icon group border-2 border-transparent px-2 py-2 hover:border-ink-600 hover:bg-ink-900/60"
-              >
-                <span className="flex h-10 w-10 items-center justify-center border-2 border-ink-600 bg-ink-800 text-crimson-400 group-hover:border-crimson-600 group-hover:text-crimson-300">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <span className="desktop-icon-label">{label}</span>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
