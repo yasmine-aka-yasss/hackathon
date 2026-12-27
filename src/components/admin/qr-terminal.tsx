@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import jsQR from "jsqr";
 import { Camera, CheckCircle2, Copy, ExternalLink, QrCode, RefreshCw, Search, Square, Upload } from "lucide-react";
 import { regenerateQrTokenAction, verifyTicketAction } from "@/lib/actions/qr";
+import { recordAttendanceAction, scanAttendanceAction, type AttendanceScanRow } from "@/lib/actions/attendance";
 import type { TicketVerificationResult } from "@/lib/types";
 import { Alert } from "@/components/state-cards";
 
@@ -28,6 +29,26 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
 
+  const [attendance, setAttendance] = useState<AttendanceScanRow[] | null>(null);
+  const [attendanceError, setAttendanceError] = useState<string | null>(null);
+
+  const loadAttendance = (input: string) => {
+    setAttendanceError(null);
+    startTransition(async () => {
+      const res = await scanAttendanceAction(input);
+      setAttendance(res.ok ? res.data ?? [] : null);
+      if (!res.ok) setAttendanceError(res.message ?? "Could not load attendance.");
+    });
+  };
+
+  const mark = async (eventId: string) => {
+    startTransition(async () => {
+      const res = await recordAttendanceAction(manual, eventId);
+      if (res.ok) loadAttendance(manual);
+      else setAttendanceError(res.message ?? "Could not record attendance.");
+    });
+  };
+
   const verify = (input: string) => {
     setError(null);
     setNotice(null);
@@ -35,10 +56,12 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
       const res = await verifyTicketAction(input);
       if (!res.ok) {
         setResult(null);
+        setAttendance(null);
         setError(res.error);
         return;
       }
       setResult(res.data);
+      if (res.data.found && res.data.team) loadAttendance(input);
     });
   };
 
@@ -207,6 +230,38 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-4 border-t border-ink-700/60 pt-4">
+                    <h3 className="font-mono text-xs font-bold text-ash-300">ATTENDANCE</h3>
+                    {attendanceError && <Alert>{attendanceError}</Alert>}
+                    {attendance === null ? (
+                      <p className="mt-2 text-sm text-ash-400">Loading attendance…</p>
+                    ) : attendance.length === 0 ? (
+                      <p className="mt-2 text-sm text-ash-400">No dinner or coffee-break events scheduled.</p>
+                    ) : (
+                      <ul className="mt-2 space-y-2">
+                        {attendance.map((row) => (
+                          <li key={row.scheduleItemId} className="flex items-center justify-between gap-3 text-sm">
+                            <span>
+                              <span className="font-bold text-white">{row.eventTitle}</span>
+                              <span className="ml-2 text-xs text-ash-400">{row.category}</span>
+                            </span>
+                            {row.attended ? (
+                              <span className="badge-crimson text-xs">Attended</span>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={pending}
+                                onClick={() => mark(row.scheduleItemId)}
+                                className="btn-secondary !py-1 text-xs"
+                              >
+                                Mark attended
+                              </button>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <Alert>Invalid ticket: no team matches this QR code.</Alert>
