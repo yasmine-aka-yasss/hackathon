@@ -11,10 +11,11 @@ import { StatusLED } from "@/components/os/status-bar";
 import { VirusLogo } from "@/components/brand/virus-logo";
 
 const MEMBER_NAV_LINKS = [
-  { href: "/", label: "HOME" },
   { href: "/ticket", label: "TICKET" },
   { href: "/project", label: "PROJECT" },
   { href: "/submission", label: "SUBMIT" },
+  { href: "/schedule", label: "SCHEDULE" },
+  { href: "/about", label: "ABOUT" },
 ] as const;
 
 interface SiteHeaderProps {
@@ -55,12 +56,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 </Link>
               );
             })}
-          {!isMember && (
-            <>
-              <Link href="/schedule" className={linkClass(pathname === "/schedule")}>SCHEDULE</Link>
-              <Link href="/about" className={linkClass(pathname === "/about")}>ABOUT</Link>
-            </>
-          )}
+{/* no public nav links */}
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
@@ -94,14 +90,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
 
       {menuOpen && (
         <nav className="page-container flex flex-col gap-1.5 border-t-2 border-ink-700 bg-ink-950/95 py-3 lg:hidden" aria-label="Mobile navigation">
-          {(isMember ? MEMBER_NAV_LINKS : [
-            { href: "/", label: "HOME" },
-            { href: "/schedule", label: "SCHEDULE" },
-            { href: "/about", label: "ABOUT" },
-            { href: "/ticket", label: "TICKET" },
-            { href: "/project", label: "PROJECT" },
-            { href: "/submission", label: "SUBMIT" },
-          ] as const).map((link) => (
+          {(isMember ? MEMBER_NAV_LINKS : [] as readonly {href:string;label:string}[]).map((link) => (
             <Link
               key={link.href}
               href={link.href}

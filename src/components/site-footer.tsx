@@ -20,13 +20,11 @@ export function SiteFooter() {
           </>
         }
         center={<span className="hidden text-ash-400 md:inline">{EVENT.club} {EVENT.name} — system online</span>}
-        right={
-          <nav className="flex items-center gap-3">
-            <Link href="/schedule" className="hover:text-crimson-300">SCHEDULE</Link>
-            <Link href="/about" className="hover:text-crimson-300">ABOUT</Link>
-            <Link href="/login" className="hover:text-crimson-300">SIGN IN</Link>
-          </nav>
-        }
+right={
+  <nav className="flex items-center gap-3">
+    <Link href="/login" className="hover:text-crimson-300">SIGN IN</Link>
+  </nav>
+}
       />
     </footer>
   );

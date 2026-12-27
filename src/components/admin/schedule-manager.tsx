@@ -9,7 +9,7 @@ import {
   updateScheduleItemAction,
 } from "@/lib/actions/admin";
 import { IDLE_STATE } from "@/lib/actions/types";
-import { formatTunis } from "@/lib/time";
+import { formatTunis, toTunisInputValue } from "@/lib/time";
 import type { ScheduleCategory, ScheduleItem } from "@/lib/types";
 import { Alert, EmptyState } from "@/components/state-cards";
 
@@ -74,11 +74,11 @@ export function ScheduleManager({
           </div>
           <div>
             <label className="label">Starts (Africa/Tunis)</label>
-            <input name="startsAt" type="datetime-local" required className="field" />
+            <input name="startsAt" type="datetime-local" required min={toTunisInputValue(new Date())} className="field" />
           </div>
           <div>
             <label className="label">Ends (Africa/Tunis)</label>
-            <input name="endsAt" type="datetime-local" required className="field" />
+            <input name="endsAt" type="datetime-local" required min={toTunisInputValue(new Date())} className="field" />
           </div>
           <div>
             <label className="label">Location</label>
@@ -112,8 +112,8 @@ export function ScheduleManager({
                       <select name="category" defaultValue={item.category} className="field capitalize">
                         {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                       </select>
-                      <input name="startsAt" type="datetime-local" required defaultValue={vals?.startsAt} className="field" />
-                      <input name="endsAt" type="datetime-local" required defaultValue={vals?.endsAt} className="field" />
+<input name="startsAt" type="datetime-local" required defaultValue={vals?.startsAt} min={toTunisInputValue(new Date())} className="field" />
+<input name="endsAt" type="datetime-local" required defaultValue={vals?.endsAt} min={toTunisInputValue(new Date())} className="field" />
                       <input name="location" defaultValue={item.location} className="field" />
                       <input name="description" defaultValue={item.description} className="field" />
                       <div className="flex gap-2 sm:col-span-2">

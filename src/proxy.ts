@@ -12,7 +12,7 @@ const MEMBER_DASHBOARD = "/member/dashboard";
 // sign-up form and stays open to unauthenticated visitors.
 const MEMBER_ROUTES = ["/member/dashboard", "/ticket", "/project", "/submission", "/register/create/team"];
 // Public pages accessible without authentication.
-const PUBLIC_ROUTES = ["/", "/schedule", "/about", "/auth/confirm"];
+const PUBLIC_ROUTES = ["/", "/auth/confirm"];
 
 /** Role of the authenticated user, fetched from profiles. */
 async function getUserRole(supabase: SupabaseClient): Promise<"admin" | "leader" | "member" | null> {
@@ -32,6 +32,14 @@ function isPublicRoute(pathname: string): boolean {
   // Public virtual ticket links use /ticket/[token] and must not require login.
   if (/^\/ticket\/[a-f0-9]{64}\/?$/.test(pathname)) return true;
   return PUBLIC_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
+function redirectWithCookies(url: URL, response: NextResponse): NextResponse {
+  const res = NextResponse.redirect(url);
+  for (const cookie of response.cookies.getAll()) {
+    res.cookies.set(cookie);
+  }
+  return res;
 }
 
 export async function proxy(request: NextRequest) {
@@ -79,7 +87,7 @@ export async function proxy(request: NextRequest) {
         const redirect = request.nextUrl.clone();
         redirect.pathname = ADMIN_HOME;
         redirect.search = "";
-        return NextResponse.redirect(redirect);
+return redirectWithCookies(redirect, response);
       }
       // Non-admin accounts may see the dedicated rejection notice on this
       // auth screen, but never the admin console itself.
@@ -129,6 +137,18 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(redirect);
     }
     return NextResponse.next();
+  }
+
+  // ----- Schedule / About: signed-in only -----
+  if (pathname === "/schedule" || pathname === "/about" || pathname.startsWith("/schedule/") || pathname.startsWith("/about/")) {
+    if (!isAuthenticated) {
+      const redirect = request.nextUrl.clone();
+      redirect.pathname = MEMBER_LOGIN;
+      redirect.search = "";
+      redirect.searchParams.set("next", pathname);
+      return redirectWithCookies(redirect, response);
+    }
+    return response;
   }
 
   return response;

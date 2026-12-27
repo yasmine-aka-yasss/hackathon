@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getSupabaseServer } from "@/lib/supabase/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { fromTunisInputValue } from "@/lib/time";
+import { validateFuture, validateRange } from "@/lib/validation/datetime";
 import { getAuthContext, type ActionResult } from "@/lib/data/auth";
 import { canManageEventContent, EMAIL_SCHEMA } from "@/lib/rules";
 import type { ActionState } from "./types";
@@ -86,6 +87,27 @@ export async function updateEventSettingsAction(
   }
   if (Date.parse(parsed.data.deadlineAt) <= Date.parse(parsed.data.revealAt)) {
     return { ok: false, error: "The deadline must be after the reveal time." };
+  }
+  const now = Date.now();
+  for (const [label, iso] of [
+    ["Reveal time", parsed.data.revealAt],
+    ["Deadline", parsed.data.deadlineAt],
+    ["Countdown target", parsed.data.countdownTargetAt],
+    ["Event start", parsed.data.eventStartAt],
+    ["Event end", parsed.data.eventEndAt],
+  ] as const) {
+    if (iso) {
+      const err = validateFuture(iso, now);
+      if (err) return { ok: false, error: `${label}: ${err}` };
+    }
+  }
+  if (parsed.data.eventStartAt && parsed.data.eventEndAt) {
+    const r = validateRange(parsed.data.eventStartAt, parsed.data.eventEndAt);
+    if (r) return { ok: false, error: r };
+  }
+  if (parsed.data.countdownTargetAt) {
+    const r = validateFuture(parsed.data.countdownTargetAt, now);
+    if (r) return { ok: false, error: r };
   }
 
   const ctx = await getAuthContext();
@@ -202,6 +224,11 @@ export async function createScheduleItemAction(
   if (Date.parse(parsed.data.endsAt) <= Date.parse(parsed.data.startsAt)) {
     return { ok: false, error: "End time must be after start time." };
   }
+  const now = Date.now();
+  const sErr = validateFuture(parsed.data.startsAt, now);
+  if (sErr) return { ok: false, error: `Start time: ${sErr}` };
+  const eErr = validateFuture(parsed.data.endsAt, now);
+  if (eErr) return { ok: false, error: `End time: ${eErr}` };
 
   const { error } = await getSupabaseAdmin().from("schedule_items").insert({
     title: parsed.data.title,
@@ -229,6 +256,11 @@ export async function updateScheduleItemAction(
   if (Date.parse(parsed.data.endsAt) <= Date.parse(parsed.data.startsAt)) {
     return { ok: false, error: "End time must be after start time." };
   }
+  const now = Date.now();
+  const sErr = validateFuture(parsed.data.startsAt, now);
+  if (sErr) return { ok: false, error: `Start time: ${sErr}` };
+  const eErr = validateFuture(parsed.data.endsAt, now);
+  if (eErr) return { ok: false, error: `End time: ${eErr}` };
   const { error } = await getSupabaseAdmin()
     .from("schedule_items")
     .update({
