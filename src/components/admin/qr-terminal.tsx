@@ -31,15 +31,27 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
 
   const [attendance, setAttendance] = useState<AttendanceScanRow[] | null>(null);
   const [attendanceError, setAttendanceError] = useState<string | null>(null);
+  const [attendanceLoading, setAttendanceLoading] = useState(false);
 
   const loadAttendance = (input: string) => {
     setAttendanceError(null);
+    setAttendanceLoading(true);
     startTransition(async () => {
-      const res = await scanAttendanceAction(input);
-      setAttendance(res.ok ? res.data ?? [] : null);
-      if (!res.ok) setAttendanceError(res.message ?? "Could not load attendance.");
+      try {
+        const res = await scanAttendanceAction(input);
+        if (res.ok) {
+          setAttendance(res.data ?? []);
+        } else {
+          setAttendance([]);
+          setAttendanceError(res.message ?? "Could not load attendance.");
+        }
+      } finally {
+        setAttendanceLoading(false);
+      }
     });
   };
+
+  const retryAttendance = () => loadAttendance(manual);
 
   const mark = async (eventId: string) => {
     startTransition(async () => {
@@ -233,8 +245,13 @@ export function QrTerminal({ cards }: { cards: QrCard[] }) {
                   <div className="mt-4 border-t border-ink-700/60 pt-4">
                     <h3 className="font-mono text-xs font-bold text-ash-300">ATTENDANCE</h3>
                     {attendanceError && <Alert>{attendanceError}</Alert>}
-                    {attendance === null ? (
+                    {attendanceLoading ? (
                       <p className="mt-2 text-sm text-ash-400">Loading attendance…</p>
+                    ) : attendance === null ? (
+                      <div className="mt-2 space-y-2 text-sm text-ash-400">
+                        <p>No attendance loaded.</p>
+                        <button type="button" className="btn-secondary !py-1 text-xs" onClick={retryAttendance}>Retry</button>
+                      </div>
                     ) : attendance.length === 0 ? (
                       <p className="mt-2 text-sm text-ash-400">No dinner or coffee-break events scheduled.</p>
                     ) : (

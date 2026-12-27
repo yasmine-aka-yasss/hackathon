@@ -62,6 +62,14 @@ BEGIN
     RAISE EXCEPTION 'Schedule deletion should cascade attendance';
   END IF;
 
+  -- scan_attendance resolves the team leader and lists scheduled meals.
+  IF (SELECT count(*) FROM public.scan_attendance('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')) = 0 THEN
+    RAISE EXCEPTION 'scan_attendance returned no rows for a valid QR token';
+  END IF;
+  IF (SELECT count(*) FROM public.scan_attendance('ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')) <> 0 THEN
+    RAISE EXCEPTION 'scan_attendance returned rows for an invalid QR token';
+  END IF;
+
   -- Statistics denominator excludes invited/deleted; includes leader+members = 3.
   SELECT count(*) INTO v_bad FROM public.attendance_stats()
   WHERE schedule_item_id=v_dinner AND total_members = 3 AND attended_count = 1;
