@@ -3,6 +3,7 @@ import { EmptyState, ErrorState } from "@/components/state-cards";
 import { PixelLabel } from "@/components/os/pixel-label";
 import { TerminalBlock } from "@/components/os/terminal-block";
 import { getSchedule } from "@/lib/data/content";
+import { SCHEDULE_CATEGORY_LABELS } from "@/lib/schedule-categories";
 import type { ScheduleItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -44,7 +45,7 @@ export default async function SchedulePage() {
             Schedule
           </h1>
           <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
-            Activities, workshops, breaks and ceremonies — all times shown in Africa/Tunis.
+            Activities, workshops, meals and ceremonies — all times shown in Africa/Tunis.
           </p>
         </div>
       </section>
@@ -67,7 +68,7 @@ export default async function SchedulePage() {
                       <li key={item.id} className="window relative p-5">
                         <span className="absolute -left-[31px] top-7 h-3 w-3 bg-crimson-600 ring-4 ring-ink-950" />
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="badge-sys badge-sys-crimson">{item.category}</span>
+                          <span className="badge-sys badge-sys-crimson">{SCHEDULE_CATEGORY_LABELS[item.category]}</span>
                           <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ash-400">
                             <Clock className="h-3.5 w-3.5" /> {timeRange(item)}
                           </span>

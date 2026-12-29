@@ -24,7 +24,7 @@ export default async function AdminSchedulePage() {
           Schedule <span className="text-crimson-400">management</span>
         </h1>
         <p className="mt-2 max-w-2xl font-mono text-sm leading-relaxed text-ash-400">
-          Add, edit and remove activities, workshops, breaks and ceremonies.
+          Add, edit and remove activities, workshops, meals and ceremonies.
         </p>
       </div>
       <SysWindow title="schedule.manage">

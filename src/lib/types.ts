@@ -1,7 +1,15 @@
 export type Role = "admin" | "leader" | "member";
 export type TeamStatus = "registered" | "verified" | "disqualified";
 export type PresentationType = "canva" | "google_slides" | "powerpoint";
-export type ScheduleCategory = "activity" | "workshop" | "break" | "ceremony" | "other";
+export type ScheduleCategory =
+  | "activity"
+  | "workshop"
+  | "break"
+  | "ceremony"
+  | "other"
+  | "lunch"
+  | "dinner"
+  | "coffee_break";
 
 export interface Profile {
   id: string;

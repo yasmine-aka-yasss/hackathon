@@ -86,4 +86,7 @@ fi
 echo "== individual participant QR"
 psql_docker -f - < "$DIR/participant_qr.sql"
 
+echo "== meal schedule categories"
+psql_docker -f - < "$DIR/schedule_meals.sql"
+
 echo "ALL INTEGRATION TESTS PASSED"

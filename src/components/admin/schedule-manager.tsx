@@ -9,8 +9,9 @@ import {
   updateScheduleItemAction,
 } from "@/lib/actions/admin";
 import { IDLE_STATE } from "@/lib/actions/types";
+import { SCHEDULE_CATEGORY_LABELS, SCHEDULE_CATEGORIES } from "@/lib/schedule-categories";
 import { formatTunis, toTunisInputValue } from "@/lib/time";
-import type { ScheduleCategory, ScheduleItem } from "@/lib/types";
+import type { ScheduleItem } from "@/lib/types";
 import { Alert, EmptyState } from "@/components/state-cards";
 
 function SubmitButton({ label }: { label: string }) {
@@ -21,8 +22,6 @@ function SubmitButton({ label }: { label: string }) {
     </button>
   );
 }
-
-const CATEGORIES: ScheduleCategory[] = ["activity", "workshop", "break", "ceremony", "other"];
 
 export function ScheduleManager({
   items,
@@ -68,8 +67,10 @@ export function ScheduleManager({
           </div>
           <div>
             <label className="label">Category</label>
-            <select name="category" className="field capitalize">
-              {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            <select name="category" className="field">
+              {SCHEDULE_CATEGORIES.map((c) => (
+                <option key={c} value={c}>{SCHEDULE_CATEGORY_LABELS[c]}</option>
+              ))}
             </select>
           </div>
           <div>
@@ -97,7 +98,7 @@ export function ScheduleManager({
       <div className="surface p-6 sm:p-8 slide-up" style={{ animationDelay: "100ms" }}>
         <h2 className="text-lg font-bold text-white">Scheduled items ({items.length})</h2>
         {items.length === 0 ? (
-          <div className="mt-4"><EmptyState title="Empty schedule" description="Add activities, workshops and breaks above." /></div>
+          <div className="mt-4"><EmptyState title="Empty schedule" description="Add activities, workshops, meals and breaks above." /></div>
         ) : (
           <ul className="mt-4 divide-y divide-ink-700/60">
             {items.map((item) => {
@@ -109,8 +110,10 @@ export function ScheduleManager({
                     <form action={updateAction} className="grid gap-3 sm:grid-cols-2">
                       <input type="hidden" name="id" value={item.id} />
                       <input name="title" required defaultValue={item.title} className="field" />
-                      <select name="category" defaultValue={item.category} className="field capitalize">
-                        {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                      <select name="category" defaultValue={item.category} className="field">
+                        {SCHEDULE_CATEGORIES.map((c) => (
+                          <option key={c} value={c}>{SCHEDULE_CATEGORY_LABELS[c]}</option>
+                        ))}
                       </select>
 <input name="startsAt" type="datetime-local" required defaultValue={vals?.startsAt} min={toTunisInputValue(new Date())} className="field" />
 <input name="endsAt" type="datetime-local" required defaultValue={vals?.endsAt} min={toTunisInputValue(new Date())} className="field" />
@@ -125,7 +128,7 @@ export function ScheduleManager({
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="badge-crimson text-xs capitalize">{item.category}</span>
+                          <span className="badge-crimson text-xs">{SCHEDULE_CATEGORY_LABELS[item.category]}</span>
                           <h3 className="font-bold text-white">{item.title}</h3>
                         </div>
                         <p className="mt-1 text-sm text-ash-400">

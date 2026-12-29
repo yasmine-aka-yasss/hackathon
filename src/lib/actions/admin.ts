@@ -196,7 +196,16 @@ export async function deleteAnnouncementAction(formData: FormData): Promise<Acti
 const scheduleSchema = z.object({
   title: z.string().trim().min(2).max(160),
   description: z.string().trim().max(2000).default(""),
-  category: z.enum(["activity", "workshop", "break", "ceremony", "other"]),
+  category: z.enum([
+    "activity",
+    "workshop",
+    "break",
+    "ceremony",
+    "other",
+    "lunch",
+    "dinner",
+    "coffee_break",
+  ]),
   location: z.string().trim().max(160).default(""),
   startsAt: z.string().min(1),
   endsAt: z.string().min(1),
