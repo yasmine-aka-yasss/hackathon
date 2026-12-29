@@ -51,9 +51,14 @@ export default async function TicketPage() {
                 is cryptographically random and cannot be guessed.
               </p>
             </div>
-            <Link href={ticket.ticket_url} className="btn-secondary !py-2 text-ui" target="_blank">
-              Open virtual ticket
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href={ticket.ticket_url} className="btn-secondary !py-2 text-ui" target="_blank">
+                Open virtual ticket
+              </Link>
+              <Link href="/member/qr" className="btn-secondary !py-2 text-ui">
+                My personal QR
+              </Link>
+            </div>
           </div>
         </div>
       </section>

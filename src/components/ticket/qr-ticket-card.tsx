@@ -75,7 +75,7 @@ export function QrTicketCard({ ticket, className }: { ticket: TeamTicket; classN
                     <span className="badge-crimson text-xs ml-2 !py-0"><Crown className="h-3 w-3" /> Leader</span>
                   )}
                 </div>
-                <span className="truncate text-sm text-ash-400">{m.email}</span>
+                {m.email && <span className="truncate text-sm text-ash-400">{m.email}</span>}
               </li>
             ))}
           </ul>

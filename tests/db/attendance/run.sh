@@ -83,4 +83,7 @@ else
   exit 1
 fi
 
+echo "== individual participant QR"
+psql_docker -f - < "$DIR/participant_qr.sql"
+
 echo "ALL INTEGRATION TESTS PASSED"

@@ -72,6 +72,7 @@ export function TeamManagement({
             <p className="mt-1 text-xs mono text-ash-400">Team ID: <span className="text-ash-300">{team.id}</span></p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <Link href="/member/qr" className="btn-secondary !py-2 text-ui">My personal QR</Link>
             <Link href="/ticket" className="btn-secondary !py-2 text-ui">View QR ticket</Link>
             <Link href="/submission" className="btn-primary !py-2 text-ui">Go to submission</Link>
           </div>

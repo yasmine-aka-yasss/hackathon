@@ -16,7 +16,7 @@ export async function getTicketByToken(token: string): Promise<TeamTicket | null
 
   const { data: rows } = await admin
     .from("team_members")
-    .select("joined_at, profiles!inner(id, full_name, email, role)")
+    .select("joined_at, profiles!inner(id, full_name, role)")
     .eq("team_id", (team as Team).id)
     .order("joined_at", { ascending: true });
 
@@ -26,7 +26,7 @@ export async function getTicketByToken(token: string): Promise<TeamTicket | null
     return {
       id: p.id,
       full_name: p.full_name,
-      email: p.email,
+      email: "",
       role: p.role,
       is_leader: p.id === t.leader_id,
       joined_at: row.joined_at as string,
