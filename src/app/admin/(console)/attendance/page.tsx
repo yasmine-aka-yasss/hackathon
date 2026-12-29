@@ -1,5 +1,5 @@
 import { getAuthContext } from "@/lib/data/auth";
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { getSupabaseServer } from "@/lib/supabase/server";
 import { AttendanceAdmin } from "@/components/admin/attendance-admin";
 
 export const dynamic = "force-dynamic";
@@ -15,11 +15,19 @@ export default async function AdminAttendancePage() {
     );
   }
 
-  const admin = getSupabaseAdmin();
+  const supabase = await getSupabaseServer();
+  if (!supabase) {
+    return (
+      <div className="surface p-8 text-center text-sm text-ash-300">
+        Supabase is not configured.
+      </div>
+    );
+  }
+
   const [statsRes, auditRes, membersRes] = await Promise.all([
-    admin.rpc("attendance_stats"),
-    admin.rpc("attendance_audit_history", { p_limit: 100 }),
-    admin.from("team_members").select("profile_id, teams!inner(id, name)"),
+    supabase.rpc("attendance_stats"),
+    supabase.rpc("attendance_audit_history", { p_limit: 100 }),
+    supabase.from("team_members").select("profile_id, teams!inner(id, name)"),
   ]);
 
   const members = (membersRes.data ?? []).map((row: Record<string, unknown>) => {

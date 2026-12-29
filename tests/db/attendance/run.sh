@@ -32,7 +32,7 @@ echo "== setting up stubs"
 psql_docker -f - < "$DIR/setup.sql"
 
 echo "== applying migrations (clean public schema)"
-docker exec -i "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 -c "DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;"
+docker exec -i "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 -c "DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public; GRANT USAGE ON SCHEMA public TO anon, authenticated;"
 for f in "$(cd "$DIR/../../.." && pwd)"/supabase/migrations/*.sql; do
   echo " - $(basename "$f")"
   docker exec -i "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 -f - < "$f" >/dev/null
@@ -43,6 +43,9 @@ psql_docker -f - < "$DIR/fixture.sql" >/dev/null
 
 echo "== assertions"
 psql_docker -f - < "$DIR/assertions.sql"
+
+echo "== role-based authorization"
+psql_docker -f - < "$DIR/authorization.sql" >/dev/null
 
 echo "== edit/removal scenarios"
 psql_docker -f - < "$DIR/scenarios.sql"

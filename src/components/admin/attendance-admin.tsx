@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Alert, EmptyState } from "@/components/state-cards";
-import { removeAttendanceAction } from "@/lib/actions/attendance";
+import { getParticipantHistoryAction, removeAttendanceAction } from "@/lib/actions/attendance";
 
 export interface StatsRow {
   schedule_item_id: string;
@@ -43,12 +43,9 @@ export function AttendanceAdmin({ stats, audit, members }: { stats: StatsRow[]; 
     if (!selected) return;
     startTransition(async () => {
       setError(null);
-      const { getSupabaseAdmin } = await import("@/lib/supabase/admin");
-      const { data, error: e } = await getSupabaseAdmin().rpc("participant_attendance_history", {
-        p_profile_id: selected,
-      });
-      if (e) setError(e.message);
-      else setHistory((data ?? []) as typeof history);
+      const res = await getParticipantHistoryAction(selected);
+      if (!res.ok) setError(res.message ?? "Could not load history.");
+      else setHistory((res.data ?? []) as typeof history);
     });
   };
 
